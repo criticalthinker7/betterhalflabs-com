@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ProductsCangrantsRouteImport } from './routes/products.cangrants'
+import { Route as ProductsInvestmentTrackerRouteImport } from './routes/products.investment-tracker'
 import { Route as ProductsOnemomentRouteImport } from './routes/products.onemoment'
 
 const IndexRoute = IndexRouteImport.update({
@@ -23,6 +24,12 @@ const ProductsCangrantsRoute = ProductsCangrantsRouteImport.update({
   path: '/products/cangrants',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProductsInvestmentTrackerRoute =
+  ProductsInvestmentTrackerRouteImport.update({
+    id: '/products/investment-tracker',
+    path: '/products/investment-tracker',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ProductsOnemomentRoute = ProductsOnemomentRouteImport.update({
   id: '/products/onemoment',
   path: '/products/onemoment',
@@ -32,30 +39,47 @@ const ProductsOnemomentRoute = ProductsOnemomentRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/products/cangrants': typeof ProductsCangrantsRoute
+  '/products/investment-tracker': typeof ProductsInvestmentTrackerRoute
   '/products/onemoment': typeof ProductsOnemomentRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/products/cangrants': typeof ProductsCangrantsRoute
+  '/products/investment-tracker': typeof ProductsInvestmentTrackerRoute
   '/products/onemoment': typeof ProductsOnemomentRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/products/cangrants': typeof ProductsCangrantsRoute
+  '/products/investment-tracker': typeof ProductsInvestmentTrackerRoute
   '/products/onemoment': typeof ProductsOnemomentRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/products/cangrants' | '/products/onemoment'
+  fullPaths:
+    | '/'
+    | '/products/cangrants'
+    | '/products/investment-tracker'
+    | '/products/onemoment'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/products/cangrants' | '/products/onemoment'
-  id: '__root__' | '/' | '/products/cangrants' | '/products/onemoment'
+  to:
+    | '/'
+    | '/products/cangrants'
+    | '/products/investment-tracker'
+    | '/products/onemoment'
+  id:
+    | '__root__'
+    | '/'
+    | '/products/cangrants'
+    | '/products/investment-tracker'
+    | '/products/onemoment'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ProductsCangrantsRoute: typeof ProductsCangrantsRoute
+  ProductsInvestmentTrackerRoute: typeof ProductsInvestmentTrackerRoute
   ProductsOnemomentRoute: typeof ProductsOnemomentRoute
 }
 
@@ -75,6 +99,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProductsCangrantsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/products/investment-tracker': {
+      id: '/products/investment-tracker'
+      path: '/products/investment-tracker'
+      fullPath: '/products/investment-tracker'
+      preLoaderRoute: typeof ProductsInvestmentTrackerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/products/onemoment': {
       id: '/products/onemoment'
       path: '/products/onemoment'
@@ -88,6 +119,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ProductsCangrantsRoute: ProductsCangrantsRoute,
+  ProductsInvestmentTrackerRoute: ProductsInvestmentTrackerRoute,
   ProductsOnemomentRoute: ProductsOnemomentRoute,
 }
 export const routeTree = rootRouteImport
