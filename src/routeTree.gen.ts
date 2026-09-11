@@ -10,33 +10,53 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ProductsCangrantsRouteImport } from './routes/products.cangrants'
+import { Route as ProductsOnemomentRouteImport } from './routes/products.onemoment'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProductsCangrantsRoute = ProductsCangrantsRouteImport.update({
+  id: '/products/cangrants',
+  path: '/products/cangrants',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProductsOnemomentRoute = ProductsOnemomentRouteImport.update({
+  id: '/products/onemoment',
+  path: '/products/onemoment',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/products/cangrants': typeof ProductsCangrantsRoute
+  '/products/onemoment': typeof ProductsOnemomentRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/products/cangrants': typeof ProductsCangrantsRoute
+  '/products/onemoment': typeof ProductsOnemomentRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/products/cangrants': typeof ProductsCangrantsRoute
+  '/products/onemoment': typeof ProductsOnemomentRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/products/cangrants' | '/products/onemoment'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/products/cangrants' | '/products/onemoment'
+  id: '__root__' | '/' | '/products/cangrants' | '/products/onemoment'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ProductsCangrantsRoute: typeof ProductsCangrantsRoute
+  ProductsOnemomentRoute: typeof ProductsOnemomentRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +68,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/products/cangrants': {
+      id: '/products/cangrants'
+      path: '/products/cangrants'
+      fullPath: '/products/cangrants'
+      preLoaderRoute: typeof ProductsCangrantsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/products/onemoment': {
+      id: '/products/onemoment'
+      path: '/products/onemoment'
+      fullPath: '/products/onemoment'
+      preLoaderRoute: typeof ProductsOnemomentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ProductsCangrantsRoute: ProductsCangrantsRoute,
+  ProductsOnemomentRoute: ProductsOnemomentRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
