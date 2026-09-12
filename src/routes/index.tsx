@@ -6,17 +6,16 @@ export const Route = createFileRoute("/")({
   component: Index,
   head: () => ({
     meta: [
-      { title: "BetterHalf Labs — Canadian AI Product Studio" },
+      { title: "BetterHalf Labs — Canadian Product Studio" },
       {
         name: "description",
         content:
-          "BetterHalf Labs builds AI-powered tools for creators: CanGrants funding intelligence, Investment Tracker, and OneMoment social post generation.",
+          "BetterHalf Labs builds software for creators: CanGrants funding intelligence, Investment Tracker, and OneMoment social post generation.",
       },
-      { property: "og:title", content: "BetterHalf Labs — Canadian AI Product Studio" },
+      { property: "og:title", content: "BetterHalf Labs — Canadian Product Studio" },
       {
         property: "og:description",
-        content:
-          "AI-powered tools for creators: CanGrants, Investment Tracker, and OneMoment.",
+        content: "Software for creators: CanGrants, Investment Tracker, and OneMoment.",
       },
       { property: "og:url", content: "/" },
     ],
