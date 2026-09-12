@@ -12,6 +12,8 @@ export const Route = createFileRoute("/products/cangrants")({
           "CanGrants is a Canadian-owned funding intelligence platform: grant discovery, an AI assistant, and an application tracker for creators and nonprofits.",
       },
       { property: "og:title", content: "CanGrants — Funding Intelligence | BetterHalf Labs" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       {
         property: "og:description",
         content:

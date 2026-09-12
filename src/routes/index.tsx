@@ -22,6 +22,8 @@ export const Route = createFileRoute("/")({
           "BetterHalf Labs builds software for creators: CanGrants funding intelligence, Investment Tracker, and OneMoment social post generation.",
       },
       { property: "og:title", content: "BetterHalf Labs — Canadian Product Studio" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       {
         property: "og:description",
         content: "Software for creators: CanGrants, Investment Tracker, and OneMoment.",

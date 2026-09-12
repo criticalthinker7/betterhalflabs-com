@@ -6,13 +6,15 @@ export const Route = createFileRoute("/products/investment-tracker")({
   component: InvestmentTrackerPage,
   head: () => ({
     meta: [
-      { title: "Investment Tracker — Growth & Incentives Calculators | BetterHalf Labs" },
+      { title: "Investment Tracker Calculators | BetterHalf Labs" },
       {
         name: "description",
         content:
           "Model compound investment growth and estimate Canadian production incentives with BetterHalf Labs' Investment Tracker calculators.",
       },
-      { property: "og:title", content: "Investment Tracker — Growth & Incentives Calculators | BetterHalf Labs" },
+      { property: "og:title", content: "Investment Tracker Calculators | BetterHalf Labs" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       {
         property: "og:description",
         content:
