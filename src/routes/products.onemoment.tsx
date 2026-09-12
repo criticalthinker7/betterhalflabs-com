@@ -12,6 +12,8 @@ export const Route = createFileRoute("/products/onemoment")({
           "OneMoment is a one-stop solution for social media post generation — captions, hashtags, and platform-ready formats from a single idea.",
       },
       { property: "og:title", content: "OneMoment — Social Posts, One Place | BetterHalf Labs" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       {
         property: "og:description",
         content:
