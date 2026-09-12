@@ -34,15 +34,19 @@ function Field({
   prefix,
   suffix,
   min = 0,
+  max,
   step = 1,
+  placeholder = "Enter a value",
 }: {
   label: string;
-  value: number;
-  onChange: (v: number) => void;
+  value: string;
+  onChange: (v: string) => void;
   prefix?: string;
   suffix?: string;
   min?: number;
+  max?: number;
   step?: number;
+  placeholder?: string;
 }) {
   return (
     <label className="block">
@@ -51,10 +55,12 @@ function Field({
         {prefix && <span className="text-sm text-muted-foreground">{prefix}</span>}
         <input
           type="number"
-          value={Number.isFinite(value) ? value : 0}
+          value={value}
           min={min}
+          max={max}
           step={step}
-          onChange={(e) => onChange(Number(e.target.value))}
+          placeholder={placeholder}
+          onChange={(e) => onChange(e.target.value)}
           className="w-full bg-transparent px-2 py-2 text-sm text-foreground outline-none"
         />
         {suffix && <span className="text-sm text-muted-foreground">{suffix}</span>}
@@ -64,41 +70,46 @@ function Field({
 }
 
 function GrowthCalculator() {
-  const [initial, setInitial] = useState(10000);
-  const [monthly, setMonthly] = useState(500);
-  const [rate, setRate] = useState(7);
-  const [years, setYears] = useState(20);
+  const [initial, setInitial] = useState("");
+  const [monthly, setMonthly] = useState("");
+  const [rate, setRate] = useState("");
+  const [years, setYears] = useState("");
 
   const result = useMemo(() => {
-    const r = rate / 100 / 12;
-    const n = Math.max(0, Math.round(years * 12));
-    let balance = initial;
-    for (let i = 0; i < n; i++) balance = balance * (1 + r) + monthly;
-    const contributed = initial + monthly * n;
+    if ([initial, monthly, rate, years].some((value) => value.trim() === "")) return null;
+    const values = [initial, monthly, rate, years].map(Number);
+    if (values.some((value) => !Number.isFinite(value) || value < 0)) return null;
+    const [initialValue, monthlyValue, annualRate, yearCount] = values;
+    if (yearCount <= 0) return null;
+    const r = annualRate / 100 / 12;
+    const n = Math.round(yearCount * 12);
+    let balance = initialValue;
+    for (let i = 0; i < n; i++) balance = balance * (1 + r) + monthlyValue;
+    const contributed = initialValue + monthlyValue * n;
     return { balance, contributed, growth: balance - contributed };
   }, [initial, monthly, rate, years]);
 
   return (
     <div className="grid gap-8 lg:grid-cols-2">
       <div className="space-y-4">
-        <Field label="Initial investment" value={initial} onChange={setInitial} prefix="$" step={500} />
-        <Field label="Monthly contribution" value={monthly} onChange={setMonthly} prefix="$" step={50} />
-        <Field label="Expected annual return" value={rate} onChange={setRate} suffix="%" step={0.5} />
-        <Field label="Years to grow" value={years} onChange={setYears} suffix="yrs" />
+        <Field label="Initial investment" value={initial} onChange={setInitial} prefix="$" step={500} placeholder="e.g. 10,000" />
+        <Field label="Monthly contribution" value={monthly} onChange={setMonthly} prefix="$" step={50} placeholder="e.g. 500" />
+        <Field label="Expected annual return" value={rate} onChange={setRate} suffix="%" max={100} step={0.5} placeholder="e.g. 7" />
+        <Field label="Years to grow" value={years} onChange={setYears} suffix="yrs" max={100} placeholder="e.g. 20" />
       </div>
       <div className="flex flex-col justify-center gap-4 rounded-xl bg-secondary/60 p-6">
         <div>
           <p className="text-sm text-muted-foreground">Projected balance</p>
-          <p className="mt-1 text-3xl font-bold text-gradient">{fmt(result.balance)}</p>
+          <p className="mt-1 text-3xl font-bold text-gradient">{result ? fmt(result.balance) : "—"}</p>
         </div>
         <div className="grid grid-cols-2 gap-4">
           <div>
             <p className="text-xs text-muted-foreground">Total contributed</p>
-            <p className="mt-1 text-lg font-semibold text-foreground">{fmt(result.contributed)}</p>
+            <p className="mt-1 text-lg font-semibold text-foreground">{result ? fmt(result.contributed) : "—"}</p>
           </div>
           <div>
             <p className="text-xs text-muted-foreground">Investment growth</p>
-            <p className="mt-1 text-lg font-semibold text-primary">{fmt(result.growth)}</p>
+            <p className="mt-1 text-lg font-semibold text-primary">{result ? fmt(result.growth) : "—"}</p>
           </div>
         </div>
         <p className="text-xs text-muted-foreground">
@@ -120,19 +131,24 @@ const PROVINCES = [
 ];
 
 function IncentivesEstimator() {
-  const [budget, setBudget] = useState(1000000);
-  const [labourPct, setLabourPct] = useState(60);
-  const [spendPct, setSpendPct] = useState(75);
+  const [budget, setBudget] = useState("");
+  const [labourPct, setLabourPct] = useState("");
+  const [spendPct, setSpendPct] = useState("");
   const [province, setProvince] = useState(0);
   const [stream, setStream] = useState<"film" | "tv">("film");
   const [regional, setRegional] = useState(false);
   const [firstTime, setFirstTime] = useState(false);
 
   const result = useMemo(() => {
-    const labour = budget * (labourPct / 100);
-    const spend = budget * (spendPct / 100);
+    if ([budget, labourPct, spendPct].some((value) => value.trim() === "")) return null;
+    const values = [budget, labourPct, spendPct].map(Number);
+    if (values.some((value) => !Number.isFinite(value) || value < 0)) return null;
+    const [budgetValue, labourShare, spendShare] = values;
+    if (budgetValue <= 0 || labourShare > 100 || spendShare > 100) return null;
+    const labour = budgetValue * (labourShare / 100);
+    const spend = budgetValue * (spendShare / 100);
     // Federal CPTC-style credit: 25% of eligible Canadian labour, capped at 15% of budget
-    const federal = Math.min(labour * 0.25, budget * 0.15);
+    const federal = Math.min(labour * 0.25, budgetValue * 0.15);
     // Provincial credit on local spend/labour with optional uplifts
     let provRate = PROVINCES[province]?.rate ?? 0.25;
     if (regional) provRate += 0.05;
@@ -144,9 +160,9 @@ function IncentivesEstimator() {
   return (
     <div className="grid gap-8 lg:grid-cols-2">
       <div className="space-y-4">
-        <Field label="Total production budget" value={budget} onChange={setBudget} prefix="$" step={50000} />
-        <Field label="Local labour share" value={labourPct} onChange={setLabourPct} suffix="%" />
-        <Field label="Local spend share" value={spendPct} onChange={setSpendPct} suffix="%" />
+        <Field label="Total production budget" value={budget} onChange={setBudget} prefix="$" step={50000} placeholder="e.g. 1,000,000" />
+        <Field label="Eligible local labour share" value={labourPct} onChange={setLabourPct} suffix="%" max={100} placeholder="e.g. 60" />
+        <Field label="Eligible local spend share" value={spendPct} onChange={setSpendPct} suffix="%" max={100} placeholder="e.g. 75" />
         <label className="block">
           <span className="text-sm font-medium text-card-foreground">Province / territory</span>
           <select
@@ -197,16 +213,16 @@ function IncentivesEstimator() {
       <div className="flex flex-col justify-center gap-4 rounded-xl bg-secondary/60 p-6">
         <div>
           <p className="text-sm text-muted-foreground">Estimated total recovery</p>
-          <p className="mt-1 text-3xl font-bold text-gradient">{fmt(result.total)}</p>
+          <p className="mt-1 text-3xl font-bold text-gradient">{result ? fmt(result.total) : "—"}</p>
         </div>
         <div className="grid grid-cols-2 gap-4">
           <div>
             <p className="text-xs text-muted-foreground">Federal credits</p>
-            <p className="mt-1 text-lg font-semibold text-foreground">{fmt(result.federal)}</p>
+            <p className="mt-1 text-lg font-semibold text-foreground">{result ? fmt(result.federal) : "—"}</p>
           </div>
           <div>
             <p className="text-xs text-muted-foreground">Provincial credits</p>
-            <p className="mt-1 text-lg font-semibold text-primary">{fmt(result.provincial)}</p>
+            <p className="mt-1 text-lg font-semibold text-primary">{result ? fmt(result.provincial) : "—"}</p>
           </div>
         </div>
         <p className="text-xs text-muted-foreground">
@@ -236,19 +252,6 @@ function InvestmentTrackerPage() {
       <section className="mt-14 rounded-2xl border border-border bg-card p-6 sm:p-10">
         <div className="mb-8 flex items-center gap-3">
           <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-secondary text-primary">
-            <LineChart className="h-5 w-5" />
-          </div>
-          <div>
-            <h2 className="text-xl font-semibold text-card-foreground">Compound growth calculator</h2>
-            <p className="text-sm text-muted-foreground">See where consistent investing takes you.</p>
-          </div>
-        </div>
-        <GrowthCalculator />
-      </section>
-
-      <section className="mt-10 rounded-2xl border border-border bg-card p-6 sm:p-10">
-        <div className="mb-8 flex items-center gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-secondary text-primary">
             <Clapperboard className="h-5 w-5" />
           </div>
           <div>
@@ -257,6 +260,19 @@ function InvestmentTrackerPage() {
           </div>
         </div>
         <IncentivesEstimator />
+      </section>
+
+      <section className="mt-10 rounded-2xl border border-border bg-card p-6 sm:p-10">
+        <div className="mb-8 flex items-center gap-3">
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-secondary text-primary">
+            <LineChart className="h-5 w-5" />
+          </div>
+          <div>
+            <h2 className="text-xl font-semibold text-card-foreground">Compound growth calculator</h2>
+            <p className="text-sm text-muted-foreground">See where consistent investing takes you.</p>
+          </div>
+        </div>
+        <GrowthCalculator />
       </section>
 
       <div className="mt-12 rounded-2xl border border-primary/40 bg-secondary/50 p-8 sm:p-10">

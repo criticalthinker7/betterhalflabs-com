@@ -22,6 +22,7 @@ const SOCIALS = [
 ];
 
 const NAV = [
+  { label: "Home", to: "/" },
   { label: "CanGrants", to: "/products/cangrants" },
   { label: "Investment Tracker", to: "/products/investment-tracker" },
   { label: "OneMoment", to: "/products/onemoment" },

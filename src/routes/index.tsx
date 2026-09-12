@@ -1,5 +1,14 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Sparkles, LineChart, Send } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  BadgeCheck,
+  Clapperboard,
+  Gamepad2,
+  Sparkles,
+  LineChart,
+  Send,
+} from "lucide-react";
 import logoAsset from "../assets/betterhalflabs-logo.png.asset.json";
 
 export const Route = createFileRoute("/")({
@@ -67,6 +76,31 @@ const PRODUCTS = [
   },
 ] as const;
 
+const ABOUT = [
+  {
+    Icon: Clapperboard,
+    name: "BetterHalf Films",
+    tag: "Production expertise",
+    description:
+      "Production experts with more than 10 years of experience bringing ambitious stories from concept to screen.",
+    href: "https://www.betterhalffilms.com",
+  },
+  {
+    Icon: BadgeCheck,
+    name: "Grant Consultations",
+    tag: "Verified guidance",
+    description:
+      "Grant Professionals Association verified, with experience across Canadian federal and provincial funding programs.",
+  },
+  {
+    Icon: Gamepad2,
+    name: "Immersive",
+    tag: "Games & partnerships",
+    description:
+      "We build games and create co-production partnerships for immersive, next-generation experiences.",
+  },
+] as const;
+
 function Index() {
   return (
     <div>
@@ -83,9 +117,9 @@ function Index() {
           <img
             src={logoAsset.url}
             alt="BetterHalf Labs"
-            className="mx-auto h-16 w-auto sm:h-20"
+            className="mx-auto h-24 w-auto sm:h-32"
           />
-          <h1 className="mx-auto max-w-3xl text-4xl font-bold tracking-tight text-foreground sm:text-6xl">
+          <h1 className="mx-auto mt-16 max-w-4xl text-4xl font-bold leading-tight text-foreground sm:mt-24 sm:text-6xl">
             A Canadian product studio{" "}
             <span className="text-gradient">building tools for creators</span>
           </h1>
@@ -111,21 +145,66 @@ function Index() {
         </div>
       </section>
 
-      <section id="products" className="mx-auto max-w-6xl px-4 pb-24 sm:px-6">
-        <h2 className="text-2xl font-semibold text-foreground sm:text-3xl">
-          Our products
-        </h2>
-        <p className="mt-2 text-muted-foreground">
-          Three tools, one goal: give creators their time back.
+      <section id="about" className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-24">
+        <div className="flex items-center gap-5">
+          <div className="h-px flex-1 bg-border" />
+          <h2 className="text-xs font-semibold tracking-[0.25em] text-primary uppercase">About us</h2>
+          <div className="h-px flex-1 bg-border" />
+        </div>
+        <p className="mx-auto mt-6 max-w-2xl text-center text-2xl font-semibold text-foreground sm:text-4xl">
+          Creative expertise, funding strategy, and immersive production.
         </p>
         <div className="mt-10 grid gap-6 md:grid-cols-3">
+          {ABOUT.map(({ Icon, name, tag, description, ...item }) => {
+            const content = (
+              <>
+                <div className="flex items-start justify-between gap-4">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-secondary text-primary">
+                    <Icon className="h-5 w-5" />
+                  </div>
+                  {"href" in item && (
+                    <ArrowUpRight className="h-5 w-5 text-primary transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  )}
+                </div>
+                <p className="mt-8 text-xs font-medium tracking-widest text-primary uppercase">{tag}</p>
+                <h3 className="mt-2 text-2xl font-semibold text-card-foreground">{name}</h3>
+                <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{description}</p>
+              </>
+            );
+
+            return "href" in item ? (
+              <a
+                key={name}
+                href={item.href}
+                target="_blank"
+                rel="noreferrer"
+                className="group rounded-lg border border-border bg-card/70 p-7 transition-all hover:-translate-y-1 hover:border-primary/50"
+              >
+                {content}
+              </a>
+            ) : (
+              <article key={name} className="group rounded-lg border border-border bg-card/70 p-7 transition-all hover:-translate-y-1 hover:border-primary/50">
+                {content}
+              </article>
+            );
+          })}
+        </div>
+      </section>
+
+      <section id="products" className="mx-auto max-w-6xl border-t border-border px-4 py-20 sm:px-6 sm:py-24">
+        <p className="text-xs font-semibold tracking-[0.25em] text-primary uppercase">Our products</p>
+        <div className="mt-4 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+          <h2 className="text-3xl font-semibold text-foreground sm:text-4xl">Proprietary innovation</h2>
+          <p className="text-muted-foreground">Three tools, one goal: give creators their time back.</p>
+        </div>
+        <div className="mt-12 grid gap-6 md:grid-cols-3">
           {PRODUCTS.map(({ to, Icon, name, tag, description }) => (
             <Link
               key={to}
               to={to}
-              className="group flex flex-col rounded-2xl border border-border bg-card p-6 transition-all hover:-translate-y-1 hover:border-primary/50 hover:shadow-[0_20px_50px_-20px_oklch(0.55_0.22_277/0.4)]"
+              className="group flex flex-col rounded-lg border border-border bg-card p-7 transition-all hover:-translate-y-1 hover:border-primary/50"
             >
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-secondary text-primary">
+              <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-secondary text-primary">
                 <Icon className="h-5 w-5" />
               </div>
               <p className="mt-5 text-xs font-medium tracking-widest text-primary uppercase">
