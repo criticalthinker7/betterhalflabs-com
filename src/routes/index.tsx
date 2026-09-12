@@ -86,11 +86,8 @@ function Index() {
             alt="BetterHalf Labs"
             className="mx-auto h-16 w-auto sm:h-20"
           />
-          <p className="mt-8 text-xs font-medium tracking-[0.25em] text-primary uppercase">
-            Scarborough, Ontario · Canadian-owned IP
-          </p>
-          <h1 className="mx-auto mt-4 max-w-3xl text-4xl font-bold tracking-tight text-foreground sm:text-6xl">
-            A Canadian AI product studio{" "}
+          <h1 className="mx-auto max-w-3xl text-4xl font-bold tracking-tight text-foreground sm:text-6xl">
+            A Canadian product studio{" "}
             <span className="text-gradient">building tools for creators</span>
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-base text-muted-foreground sm:text-lg">
