@@ -77,9 +77,11 @@ function GrowthCalculator() {
 
   const result = useMemo(() => {
     if ([initial, monthly, rate, years].some((value) => value.trim() === "")) return null;
-    const values = [initial, monthly, rate, years].map(Number);
-    if (values.some((value) => !Number.isFinite(value) || value < 0)) return null;
-    const [initialValue, monthlyValue, annualRate, yearCount] = values;
+    const initialValue = Number(initial);
+    const monthlyValue = Number(monthly);
+    const annualRate = Number(rate);
+    const yearCount = Number(years);
+    if ([initialValue, monthlyValue, annualRate, yearCount].some((value) => !Number.isFinite(value) || value < 0)) return null;
     if (yearCount <= 0) return null;
     const r = annualRate / 100 / 12;
     const n = Math.round(yearCount * 12);
@@ -141,9 +143,10 @@ function IncentivesEstimator() {
 
   const result = useMemo(() => {
     if ([budget, labourPct, spendPct].some((value) => value.trim() === "")) return null;
-    const values = [budget, labourPct, spendPct].map(Number);
-    if (values.some((value) => !Number.isFinite(value) || value < 0)) return null;
-    const [budgetValue, labourShare, spendShare] = values;
+    const budgetValue = Number(budget);
+    const labourShare = Number(labourPct);
+    const spendShare = Number(spendPct);
+    if ([budgetValue, labourShare, spendShare].some((value) => !Number.isFinite(value) || value < 0)) return null;
     if (budgetValue <= 0 || labourShare > 100 || spendShare > 100) return null;
     const labour = budgetValue * (labourShare / 100);
     const spend = budgetValue * (spendShare / 100);
