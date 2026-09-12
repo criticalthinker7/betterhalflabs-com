@@ -83,7 +83,7 @@ function Footer() {
       <div className="mx-auto flex max-w-6xl flex-col items-center gap-4 px-4 py-10 text-center sm:px-6">
         <img src={logoAsset.url} alt="BetterHalf Labs" className="h-7 w-auto opacity-80" />
         <p className="text-sm text-muted-foreground">
-          A Canadian AI product studio — Scarborough, Ontario.
+          A Canadian product studio.
         </p>
         <div className="flex items-center gap-5">
           {SOCIALS.map(({ label, href, Icon }) => (

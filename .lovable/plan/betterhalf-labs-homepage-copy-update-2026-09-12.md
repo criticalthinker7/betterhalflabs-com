@@ -5,7 +5,7 @@
 Two small text edits on the homepage (`src/routes/index.tsx`), nothing else:
 
 1. **Remove the location line** — delete the entire "Scarborough, Ontario · Canadian-owned IP" paragraph (the uppercase kicker above the headline).
-2. **Remove "AI" from the headline** — the H1 becomes "A Canadian product studio building tools for creators".
+2. **Remove " Canadian AI" from the headline** — the H1 becomes "A Canadian product studio building tools for creators".
 
 ## Details
 
