@@ -87,6 +87,12 @@ function Footer() {
         <p className="text-sm text-muted-foreground">
           A Canadian product studio.
         </p>
+        <Link
+          to="/about"
+          className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+        >
+          About us
+        </Link>
         <div className="flex items-center gap-5">
           {SOCIALS.map(({ label, href, Icon }) => (
             <a
