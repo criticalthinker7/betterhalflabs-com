@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ProductsCangrantsRouteImport } from './routes/products.cangrants'
 import { Route as ProductsInvestmentTrackerRouteImport } from './routes/products.investment-tracker'
 import { Route as ProductsOnemomentRouteImport } from './routes/products.onemoment'
@@ -23,6 +24,11 @@ const IndexRoute = IndexRouteImport.update({
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProductsCangrantsRoute = ProductsCangrantsRouteImport.update({
@@ -45,6 +51,7 @@ const ProductsOnemomentRoute = ProductsOnemomentRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/products/cangrants': typeof ProductsCangrantsRoute
   '/products/investment-tracker': typeof ProductsInvestmentTrackerRoute
   '/products/onemoment': typeof ProductsOnemomentRoute
@@ -52,6 +59,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/products/cangrants': typeof ProductsCangrantsRoute
   '/products/investment-tracker': typeof ProductsInvestmentTrackerRoute
   '/products/onemoment': typeof ProductsOnemomentRoute
@@ -60,6 +68,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/products/cangrants': typeof ProductsCangrantsRoute
   '/products/investment-tracker': typeof ProductsInvestmentTrackerRoute
   '/products/onemoment': typeof ProductsOnemomentRoute
@@ -69,6 +78,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/sitemap.xml'
     | '/products/cangrants'
     | '/products/investment-tracker'
     | '/products/onemoment'
@@ -76,6 +86,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
+    | '/sitemap.xml'
     | '/products/cangrants'
     | '/products/investment-tracker'
     | '/products/onemoment'
@@ -83,6 +94,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/about'
+    | '/sitemap.xml'
     | '/products/cangrants'
     | '/products/investment-tracker'
     | '/products/onemoment'
@@ -91,6 +103,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   ProductsCangrantsRoute: typeof ProductsCangrantsRoute
   ProductsInvestmentTrackerRoute: typeof ProductsInvestmentTrackerRoute
   ProductsOnemomentRoute: typeof ProductsOnemomentRoute
@@ -110,6 +123,13 @@ declare module '@tanstack/react-router' {
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/products/cangrants': {
@@ -139,6 +159,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   ProductsCangrantsRoute: ProductsCangrantsRoute,
   ProductsInvestmentTrackerRoute: ProductsInvestmentTrackerRoute,
   ProductsOnemomentRoute: ProductsOnemomentRoute,
