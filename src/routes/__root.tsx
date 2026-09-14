@@ -187,6 +187,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "BetterHalf Labs" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "google-site-verification", content: "VHlBU-z0WFIUEulyAhGDYP0RDv9mlmYdq8A_y_4O5h8" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
