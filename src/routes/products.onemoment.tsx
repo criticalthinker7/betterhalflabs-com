@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ArrowUpRight, Instagram, Linkedin, Twitter, Youtube, Wand2, Hash } from "lucide-react";
 
 export const Route = createFileRoute("/products/onemoment")({
+  staticData: { sitemap: true },
   component: OneMomentPage,
   head: () => ({
     meta: [

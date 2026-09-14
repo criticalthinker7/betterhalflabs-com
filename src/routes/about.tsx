@@ -3,6 +3,7 @@ import { Award, Globe2, Rocket, Sparkles, Users } from "lucide-react";
 import headshot from "../assets/gursimran-datla.jpg.asset.json";
 
 export const Route = createFileRoute("/about")({
+  staticData: { sitemap: true },
   component: AboutPage,
   head: () => ({
     meta: [
