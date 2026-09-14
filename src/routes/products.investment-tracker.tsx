@@ -3,6 +3,7 @@ import { useMemo, useState } from "react";
 import { ArrowUpRight, LineChart, Clapperboard } from "lucide-react";
 
 export const Route = createFileRoute("/products/investment-tracker")({
+  staticData: { sitemap: true },
   component: InvestmentTrackerPage,
   head: () => ({
     meta: [

@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ArrowUpRight, Search, Bot, ClipboardList } from "lucide-react";
 
 export const Route = createFileRoute("/products/cangrants")({
+  staticData: { sitemap: true },
   component: CanGrantsPage,
   head: () => ({
     meta: [

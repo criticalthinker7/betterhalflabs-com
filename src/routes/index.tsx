@@ -12,6 +12,7 @@ import {
 import logoAsset from "../assets/betterhalflabs-logo.png.asset.json";
 
 export const Route = createFileRoute("/")({
+  staticData: { sitemap: true },
   component: Index,
   head: () => ({
     meta: [
