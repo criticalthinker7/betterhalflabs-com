@@ -1,0 +1,17 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "npm run build",
+  "installCommand": "npm install",
+  "outputDirectory": null,
+  "rewrites": [
+    {
+      "source": "/__l5e/assets-v1/e8450cfb-2110-4c10-a146-019e5a799677/gursimran-datla.jpg",
+      "destination": "/gursimran-datla.jpg"
+    },
+    {
+      "source": "/__l5e/assets-v1/86db2682-4aa9-4a19-be5e-577629f8cd17/betterhalflabs-logo.png",
+      "destination": "/betterhalflabs-logo.png"
+    }
+  ]
+}
