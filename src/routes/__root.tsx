@@ -6,6 +6,7 @@ import {
   useRouter,
   HeadContent,
   Scripts,
+  type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 import { Instagram, Linkedin, Twitter, Mail } from "lucide-react";
@@ -82,37 +83,50 @@ function Header() {
 function Footer() {
   return (
     <footer className="border-t border-border/60">
-      <div className="mx-auto flex max-w-6xl flex-col items-center gap-4 px-4 py-10 text-center sm:px-6">
-        <img src={logoAsset.url} alt="BetterHalf Labs" className="h-7 w-auto opacity-80" />
-        <p className="text-sm text-muted-foreground">
-          A Canadian product studio.
-        </p>
-        <Link
-          to="/about"
-          className="text-sm text-muted-foreground transition-colors hover:text-foreground"
-        >
-          About us
-        </Link>
-        <div className="flex items-center gap-5">
-          {SOCIALS.map(({ label, href, Icon }) => (
-            <a
-              key={label}
-              href={href}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={label}
-              className="text-muted-foreground transition-colors hover:text-primary"
-            >
-              <Icon className="h-5 w-5" />
-            </a>
-          ))}
+      <div className="mx-auto flex max-w-6xl flex-col gap-10 px-4 py-12 sm:px-6 md:flex-row md:items-start md:justify-between md:gap-16">
+        <div className="flex flex-col items-start gap-4">
+          <img src={logoAsset.url} alt="BetterHalf Labs" className="h-7 w-auto opacity-80" />
+          <p className="text-sm text-muted-foreground">
+            A Canadian product studio.
+          </p>
+          <Link
+            to="/about"
+            className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+          >
+            About us
+          </Link>
+          <div className="flex items-center gap-5">
+            {SOCIALS.map(({ label, href, Icon }) => (
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={label}
+                className="text-muted-foreground transition-colors hover:text-primary"
+              >
+                <Icon className="h-5 w-5" />
+              </a>
+            ))}
+          </div>
+          <a
+            href="mailto:contact@betterhalfilms.com"
+            className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+          >
+            contact@betterhalfilms.com
+          </a>
         </div>
-        <a
-          href="mailto:contact@betterhalfilms.com"
-          className="text-sm text-muted-foreground transition-colors hover:text-foreground"
-        >
-          contact@betterhalfilms.com
-        </a>
+        <address className="shrink-0 not-italic text-sm leading-relaxed text-muted-foreground md:text-right">
+          <span className="font-medium text-foreground">BetterHalf Labs</span>
+          <br />
+          ONRamp @ U of T Entrepreneurship,
+          <br />
+          Schwartz Reisman Innovation Campus,
+          <br />
+          108 College Street, Suite W754,
+          <br />
+          Toronto, ON, M5G 0C6
+        </address>
       </div>
     </footer>
   );
@@ -140,7 +154,7 @@ function NotFoundComponent() {
   );
 }
 
-function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
   useEffect(() => {
