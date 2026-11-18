@@ -209,7 +209,7 @@ function IncentivesEstimator() {
                 type="checkbox"
                 checked={value}
                 onChange={(e) => set(e.target.checked)}
-                className="h-4 w-4 accent-[oklch(0.55_0.22_277)]"
+                className="h-4 w-4 accent-primary"
               />
               {label}
             </label>

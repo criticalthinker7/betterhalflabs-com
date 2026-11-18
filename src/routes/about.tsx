@@ -56,11 +56,7 @@ function AboutPage() {
       <section className="relative overflow-hidden border-b border-border">
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              "radial-gradient(60% 50% at 50% 0%, oklch(0.55 0.22 277 / 0.2), transparent 70%)",
-          }}
+          className="pointer-events-none absolute inset-0 bg-studio-glow"
         />
         <div className="relative mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
           <p className="text-xs font-semibold tracking-[0.25em] text-primary uppercase">
