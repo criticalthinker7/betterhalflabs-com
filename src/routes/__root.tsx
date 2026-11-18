@@ -6,10 +6,11 @@ import {
   useRouter,
   HeadContent,
   Scripts,
+  useRouterState,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
-import { Instagram, Linkedin, Twitter, Mail } from "lucide-react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { ChevronDown, Instagram, Linkedin, Twitter, Mail } from "lucide-react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -25,12 +26,74 @@ const SOCIALS = [
 const NAV = [
   { label: "Home", to: "/" },
   { label: "About", to: "/about" },
+] as const;
+
+const PRODUCTS = [
   { label: "CanGrants", to: "/products/cangrants" },
   { label: "Investment Tracker", to: "/products/investment-tracker" },
   { label: "OneMoment", to: "/products/onemoment" },
 ] as const;
 
+function ProductsDropdown({ onProduct }: { onProduct: boolean }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const onPointerDown = (event: MouseEvent) => {
+      if (ref.current && !ref.current.contains(event.target as Node)) setOpen(false);
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("mousedown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [open]);
+
+  return (
+    <div ref={ref} className="relative">
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-haspopup="true"
+        onClick={() => setOpen((value) => !value)}
+        className={`flex items-center gap-1 transition-colors hover:text-foreground ${
+          onProduct ? "font-medium text-foreground" : ""
+        }`}
+      >
+        Products
+        <ChevronDown
+          className={`h-3.5 w-3.5 transition-transform duration-200 ${open ? "rotate-180" : ""}`}
+        />
+      </button>
+      {open && (
+        <div className="absolute left-0 top-full z-50 mt-2 w-56 rounded-lg border border-border/60 bg-background p-1 shadow-xl">
+          {PRODUCTS.map((item) => (
+            <Link
+              key={item.to}
+              to={item.to}
+              onClick={() => setOpen(false)}
+              className="block rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+              activeProps={{ className: "font-medium text-foreground" }}
+            >
+              {item.label}
+            </Link>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
 function Header() {
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const onProduct = pathname.startsWith("/products/");
+  const [mobileOpen, setMobileOpen] = useState(false);
+
   return (
     <header className="sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
@@ -48,6 +111,7 @@ function Header() {
               {item.label}
             </Link>
           ))}
+          <ProductsDropdown onProduct={onProduct} />
         </nav>
         <div className="flex items-center gap-3">
           {SOCIALS.map(({ label, href, Icon }) => (
@@ -75,7 +139,38 @@ function Header() {
             {item.label}
           </Link>
         ))}
+        <button
+          type="button"
+          aria-expanded={mobileOpen}
+          aria-haspopup="true"
+          onClick={() => setMobileOpen((value) => !value)}
+          className={`flex shrink-0 items-center gap-1 whitespace-nowrap transition-colors hover:text-foreground ${
+            onProduct ? "font-medium text-foreground" : ""
+          }`}
+        >
+          Products
+          <ChevronDown
+            className={`h-3.5 w-3.5 transition-transform duration-200 ${
+              mobileOpen ? "rotate-180" : ""
+            }`}
+          />
+        </button>
       </nav>
+      {mobileOpen && (
+        <div className="flex flex-col gap-1 border-t border-border/40 px-4 py-2 md:hidden">
+          {PRODUCTS.map((item) => (
+            <Link
+              key={item.to}
+              to={item.to}
+              onClick={() => setMobileOpen(false)}
+              className="rounded-md px-2 py-2 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+              activeProps={{ className: "font-medium text-foreground" }}
+            >
+              {item.label}
+            </Link>
+          ))}
+        </div>
+      )}
     </header>
   );
 }
