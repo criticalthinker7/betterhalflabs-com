@@ -92,5 +92,6 @@
 @utility bg-studio-glow {
   background:
     radial-gradient(55% 45% at 50% 0%, color-mix(in oklab, var(--glow) 28%, transparent), transparent 70%),
-    radial-gradient(40% 35% at 90% 20%, color-mix(in oklab, var(--cool-deep) 18%, transparent), transparent 70%);
+    radial-gradient(45% 40% at 88% 18%, color-mix(in oklab, var(--cool-deep) 42%, transparent), transparent 70%),
+    radial-gradient(35% 30% at 8% 30%, color-mix(in oklab, var(--cool) 22%, transparent), transparent 70%);
 }

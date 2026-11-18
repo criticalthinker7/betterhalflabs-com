@@ -154,10 +154,10 @@ function AboutPage() {
                 key={name}
                 className="group flex flex-col rounded-lg border border-border bg-card p-7 transition-all hover:-translate-y-1 hover:border-primary/50"
               >
-                <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-secondary text-primary">
+                <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-cool-deep/25 text-cool">
                   <Icon className="h-5 w-5" />
                 </div>
-                <p className="mt-5 text-xs font-medium tracking-widest text-primary uppercase">
+                <p className="mt-5 text-xs font-medium tracking-widest text-cool uppercase">
                   {tag}
                 </p>
                 <h3 className="mt-1 text-lg font-semibold text-card-foreground">

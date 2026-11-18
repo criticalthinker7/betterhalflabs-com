@@ -114,7 +114,7 @@ function GrowthCalculator() {
           </div>
           <div>
             <p className="text-xs text-muted-foreground">Investment growth</p>
-            <p className="mt-1 text-lg font-semibold text-primary">{result ? fmt(result.growth) : "—"}</p>
+            <p className="mt-1 text-lg font-semibold text-cool">{result ? fmt(result.growth) : "—"}</p>
           </div>
         </div>
         <p className="text-xs text-muted-foreground">
@@ -228,7 +228,7 @@ function IncentivesEstimator() {
           </div>
           <div>
             <p className="text-xs text-muted-foreground">Provincial credits</p>
-            <p className="mt-1 text-lg font-semibold text-primary">{result ? fmt(result.provincial) : "—"}</p>
+            <p className="mt-1 text-lg font-semibold text-cool">{result ? fmt(result.provincial) : "—"}</p>
           </div>
         </div>
         <p className="text-xs text-muted-foreground">
@@ -257,7 +257,7 @@ function InvestmentTrackerPage() {
 
       <section className="mt-14 rounded-2xl border border-border bg-card p-6 sm:p-10">
         <div className="mb-8 flex items-center gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-secondary text-primary">
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-cool-deep/25 text-cool">
             <Clapperboard className="h-5 w-5" />
           </div>
           <div>
@@ -270,7 +270,7 @@ function InvestmentTrackerPage() {
 
       <section className="mt-10 rounded-2xl border border-border bg-card p-6 sm:p-10">
         <div className="mb-8 flex items-center gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-secondary text-primary">
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-cool-deep/25 text-cool">
             <LineChart className="h-5 w-5" />
           </div>
           <div>

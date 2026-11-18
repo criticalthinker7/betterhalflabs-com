@@ -121,7 +121,7 @@ function Header() {
               target="_blank"
               rel="noreferrer"
               aria-label={label}
-              className="text-muted-foreground transition-colors hover:text-primary"
+              className="text-muted-foreground transition-colors hover:text-cool"
             >
               <Icon className="h-4 w-4" />
             </a>
@@ -198,7 +198,7 @@ function Footer() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label={label}
-                className="text-muted-foreground transition-colors hover:text-primary"
+                className="text-muted-foreground transition-colors hover:text-cool"
               >
                 <Icon className="h-5 w-5" />
               </a>

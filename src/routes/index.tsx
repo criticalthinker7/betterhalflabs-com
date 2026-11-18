@@ -136,7 +136,7 @@ function Index() {
             </a>
             <a
               href="mailto:contact@betterhalfilms.com"
-              className="inline-flex items-center rounded-md border border-input px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-accent"
+              className="inline-flex items-center rounded-md border border-cool/40 px-5 py-2.5 text-sm font-medium text-cool transition-colors hover:bg-cool/10 hover:text-foreground"
             >
               Contact us
             </a>
@@ -158,14 +158,14 @@ function Index() {
             const content = (
               <>
                 <div className="flex items-start justify-between gap-4">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-secondary text-primary">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-cool-deep/25 text-cool">
                     <Icon className="h-5 w-5" />
                   </div>
                   {"href" in item && (
-                    <ArrowUpRight className="h-5 w-5 text-primary transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                    <ArrowUpRight className="h-5 w-5 text-cool transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                   )}
                 </div>
-                <p className="mt-8 text-xs font-medium tracking-widest text-primary uppercase">{tag}</p>
+                <p className="mt-8 text-xs font-medium tracking-widest text-cool uppercase">{tag}</p>
                 <h3 className="mt-2 text-2xl font-semibold text-card-foreground">{name}</h3>
                 <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{description}</p>
               </>

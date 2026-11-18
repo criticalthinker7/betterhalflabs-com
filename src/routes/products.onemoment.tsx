@@ -50,7 +50,7 @@ function OneMomentPage() {
 
       <div className="mt-12 grid gap-6 sm:grid-cols-2">
         <div className="rounded-2xl border border-border bg-card p-6">
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-secondary text-primary">
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-cool-deep/25 text-cool">
             <Wand2 className="h-5 w-5" />
           </div>
           <h2 className="mt-5 text-lg font-semibold text-card-foreground">
@@ -63,13 +63,13 @@ function OneMomentPage() {
           <div className="mt-5 flex items-center gap-4 text-muted-foreground">
             {PLATFORMS.map(({ Icon, name }) => (
               <span key={name} className="flex items-center gap-1.5 text-xs">
-                <Icon className="h-4 w-4 text-primary" /> {name}
+                <Icon className="h-4 w-4 text-cool" /> {name}
               </span>
             ))}
           </div>
         </div>
         <div className="rounded-2xl border border-border bg-card p-6">
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-secondary text-primary">
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-cool-deep/25 text-cool">
             <Hash className="h-5 w-5" />
           </div>
           <h2 className="mt-5 text-lg font-semibold text-card-foreground">

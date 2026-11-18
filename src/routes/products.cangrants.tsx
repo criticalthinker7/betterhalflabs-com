@@ -63,10 +63,10 @@ function CanGrantsPage() {
         {FEATURES.map(({ Icon, title, body }, i) => (
           <div key={title} className="rounded-2xl border border-border bg-card p-6">
             <div className="flex items-center justify-between">
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-secondary text-primary">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-cool-deep/25 text-cool">
                 <Icon className="h-5 w-5" />
               </div>
-              <span className="text-sm font-semibold text-muted-foreground">
+              <span className="text-sm font-semibold text-cool">
                 0{i + 1}
               </span>
             </div>
