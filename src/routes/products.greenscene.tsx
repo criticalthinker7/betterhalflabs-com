@@ -27,6 +27,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { AudioOverview } from "@/components/greenscene/AudioOverview";
 import { InterestForm } from "@/components/greenscene/InterestForm";
 import { PlanPreview } from "@/components/greenscene/PlanPreview";
 import { GREENSCENE } from "@/lib/greenscene";
@@ -246,6 +247,7 @@ function GreenScenePage() {
                 </div>
               ))}
             </dl>
+            <AudioOverview />
           </aside>
         </div>
       </section>
