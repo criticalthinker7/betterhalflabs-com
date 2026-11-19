@@ -27,24 +27,24 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { AudioOverview } from "@/components/greenscene/AudioOverview";
-import { InterestForm } from "@/components/greenscene/InterestForm";
-import { PlanPreview } from "@/components/greenscene/PlanPreview";
-import { GREENSCENE } from "@/lib/greenscene";
+import { AudioOverview } from "@/components/setcycle/AudioOverview";
+import { InterestForm } from "@/components/setcycle/InterestForm";
+import { PlanPreview } from "@/components/setcycle/PlanPreview";
+import { SETCYCLE } from "@/lib/setcycle";
 
-const GS = GREENSCENE.name;
+const GS = SETCYCLE.name;
 
-export const Route = createFileRoute("/products/greenscene")({
+export const Route = createFileRoute("/products/setcycle")({
   staticData: { sitemap: true },
-  component: GreenScenePage,
+  component: SetCyclePage,
   head: () => ({
     meta: [
-      { title: `${GREENSCENE.name} — Canadian Production Sustainability Planning` },
+      { title: `${SETCYCLE.name} — Canadian Production Sustainability Planning` },
       {
         name: "description",
-        content: `${GREENSCENE.name} is in development to help Canadian film and television teams plan with local resources and document production sustainability decisions.`,
+        content: `${SETCYCLE.name} is in development to help Canadian film and television teams plan with local resources and document production sustainability decisions.`,
       },
-      { property: "og:title", content: `${GREENSCENE.name} by BetterHalf Labs` },
+      { property: "og:title", content: `${SETCYCLE.name} by BetterHalf Labs` },
       {
         property: "og:description",
         content:
@@ -52,9 +52,9 @@ export const Route = createFileRoute("/products/greenscene")({
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { property: "og:url", content: GREENSCENE.path },
+      { property: "og:url", content: SETCYCLE.path },
     ],
-    links: [{ rel: "canonical", href: GREENSCENE.path }],
+    links: [{ rel: "canonical", href: SETCYCLE.path }],
   }),
 });
 
@@ -187,7 +187,7 @@ function Kicker({ children }: { children: ReactNode }) {
   );
 }
 
-function GreenScenePage() {
+function SetCyclePage() {
   return (
     <div>
       {/* Hero */}
@@ -236,9 +236,9 @@ function GreenScenePage() {
             </p>
             <dl className="mt-4 divide-y divide-border text-sm">
               {[
-                ["Status", GREENSCENE.status],
+                ["Status", SETCYCLE.status],
                 ["Built for", "Film, television and content-production teams"],
-                ["First pilot", GREENSCENE.pilotLocation],
+                ["First pilot", SETCYCLE.pilotLocation],
                 ["Coverage", "Expands in phases"],
               ].map(([term, detail]) => (
                 <div key={term} className="grid grid-cols-[110px_1fr] gap-4 py-3.5">

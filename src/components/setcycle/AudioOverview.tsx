@@ -1,15 +1,15 @@
 import { useRef, useState } from "react";
 import { Pause, Play } from "lucide-react";
 
-import overviewAudio from "@/assets/greenscene-overview.mp3.asset.json";
+import overviewAudio from "@/assets/setcycle-overview.mp3.asset.json";
 
 /**
  * Exact words in the recorded narration (ElevenLabs, voice "Matilda").
  * The recording says the product name aloud, so re-record it if the name changes.
  */
 const TRANSCRIPT = [
-  "GreenScene, in development by BetterHalf Labs. Practical sustainability planning for Canadian productions.",
-  "We are developing GreenScene to help film, television and content-production teams plan around their actual locations. The platform is designed to bring together useful local resources, departmental actions and production records, from preparation through wrap.",
+  "SetCycle, in development by BetterHalf Labs. Practical sustainability planning for Canadian productions.",
+  "We are developing SetCycle to help film, television and content-production teams plan around their actual locations. The platform is designed to bring together useful local resources, departmental actions and production records, from preparation through wrap.",
   "Every location brings different decisions. A production team may need to find reusable materials, confirm power options, plan meals, make use of daylight, and arrange appropriate recovery after wrap.",
   "The intended workflow has four steps. Add your production details. Explore relevant options. Assign and record decisions. And prepare a report for review.",
   "Features and local coverage will be introduced in phases, beginning with a focused pilot in London, Ontario.",

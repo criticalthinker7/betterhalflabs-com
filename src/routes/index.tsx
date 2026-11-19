@@ -11,7 +11,7 @@ import {
   Send,
 } from "lucide-react";
 import logoAsset from "../assets/betterhalflabs-logo.png.asset.json";
-import { GREENSCENE } from "@/lib/greenscene";
+import { SETCYCLE } from "@/lib/setcycle";
 
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
@@ -22,7 +22,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "BetterHalf Labs builds practical technology for Canada's creative future: CanGrants, Investment Tracker, OneMoment, and GreenScene (in development).",
+          "BetterHalf Labs builds practical technology for Canada's creative future: CanGrants, Investment Tracker, OneMoment, and SetCycle (in development).",
       },
       { property: "og:title", content: "BetterHalf Labs — Canadian Product Studio" },
       { property: "og:type", content: "website" },
@@ -30,7 +30,7 @@ export const Route = createFileRoute("/")({
       {
         property: "og:description",
         content:
-          "Useful technology across funding, creative work and sustainable production — CanGrants, Investment Tracker, OneMoment and GreenScene.",
+          "Useful technology across funding, creative work and sustainable production — CanGrants, Investment Tracker, OneMoment and SetCycle.",
       },
       { property: "og:url", content: "/" },
     ],
@@ -84,11 +84,11 @@ const PRODUCTS = [
       "One-stop generation of social media posts — captions, hashtags, and formats tailored for every platform, from a single idea.",
   },
   {
-    to: GREENSCENE.path,
+    to: SETCYCLE.path,
     Icon: Leaf,
-    name: GREENSCENE.name,
+    name: SETCYCLE.name,
     tag: "Sustainable production technology",
-    status: GREENSCENE.status,
+    status: SETCYCLE.status,
     description:
       "A platform in development to help Canadian production teams connect locations with practical sustainability planning, local resources and documented production decisions.",
   },
@@ -179,8 +179,8 @@ function Index() {
             </p>
             <p>
               With{" "}
-              <Link to={GREENSCENE.path} className="font-medium text-eco underline-offset-4 hover:underline">
-                {GREENSCENE.name}
+              <Link to={SETCYCLE.path} className="font-medium text-eco underline-offset-4 hover:underline">
+                {SETCYCLE.name}
               </Link>
               , we are extending that approach to production sustainability:
               helping creative teams plan responsibly and keep a clearer record of

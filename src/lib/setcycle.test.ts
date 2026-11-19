@@ -9,11 +9,11 @@ import {
   hasErrors,
   isLikelyBot,
   validateInterest,
-} from "./greenscene";
+} from "./setcycle";
 
 const withValues = (values: Partial<typeof EMPTY_INTEREST>) => ({ ...EMPTY_INTEREST, ...values });
 
-describe("GreenScene interest form rules", () => {
+describe("SetCycle interest form rules", () => {
   it("requires an email address", () => {
     expect(validateInterest(EMPTY_INTEREST).email).toBe("Enter your email address.");
   });

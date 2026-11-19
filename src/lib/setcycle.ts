@@ -1,11 +1,11 @@
 /**
- * GreenScene is a working product name pending trademark review.
+ * SetCycle is a working product name pending trademark review.
  * Keep every name, status and form setting here so the brand can change in one place.
- * Renaming the route also means renaming src/routes/products.greenscene.tsx.
+ * Renaming the route also means renaming src/routes/products.setcycle.tsx.
  */
-export const GREENSCENE = {
-  name: "GreenScene",
-  path: "/products/greenscene",
+export const SETCYCLE = {
+  name: "SetCycle",
+  path: "/products/setcycle",
   status: "In development",
   pilotLocation: "London, Ontario",
 } as const;

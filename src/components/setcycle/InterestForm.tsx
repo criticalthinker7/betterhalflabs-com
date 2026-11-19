@@ -7,7 +7,7 @@ import { Textarea } from "@/components/ui/textarea";
 import {
   EMAIL_MAX_LENGTH,
   EMPTY_INTEREST,
-  GREENSCENE,
+  SETCYCLE,
   INTEREST_FORM_MODE,
   NAME_MAX_LENGTH,
   NOTE_MAX_LENGTH,
@@ -18,7 +18,7 @@ import {
   type InterestErrors,
   type InterestField,
   type InterestValues,
-} from "@/lib/greenscene";
+} from "@/lib/setcycle";
 
 const FIELD_ORDER: InterestField[] = ["email", "name", "role", "province", "note"];
 
@@ -114,7 +114,7 @@ export function InterestForm() {
         </div>
       )}
 
-      <form noValidate onSubmit={onSubmit} className="mt-6 space-y-5" aria-label={`Register interest in ${GREENSCENE.name}`}>
+      <form noValidate onSubmit={onSubmit} className="mt-6 space-y-5" aria-label={`Register interest in ${SETCYCLE.name}`}>
         <div className="space-y-2">
           <FieldLabel htmlFor={id("email")}>Email address</FieldLabel>
           <Input
@@ -259,7 +259,7 @@ export function InterestForm() {
         </div>
 
         <p className="text-sm leading-relaxed text-muted-foreground">
-          We will use these details to respond to your interest in {GREENSCENE.name}. Please do
+          We will use these details to respond to your interest in {SETCYCLE.name}. Please do
           not include scripts, private production details or sensitive personal information.
         </p>
 
@@ -271,7 +271,7 @@ export function InterestForm() {
             className="mt-0.5 h-5 w-5 border-muted-foreground focus-visible:ring-2"
           />
           <label htmlFor={id("marketing")} className="text-sm leading-relaxed text-foreground">
-            I would also like to receive {GREENSCENE.name} product updates from BetterHalf Labs. I
+            I would also like to receive {SETCYCLE.name} product updates from BetterHalf Labs. I
             can unsubscribe at any time.
             <span className="ml-1 text-xs text-muted-foreground">Optional</span>
           </label>

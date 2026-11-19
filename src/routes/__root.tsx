@@ -15,7 +15,7 @@ import { ChevronDown, Instagram, Linkedin, Twitter, Mail } from "lucide-react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import logoAsset from "../assets/betterhalflabs-logo.png.asset.json";
-import { GREENSCENE } from "../lib/greenscene";
+import { SETCYCLE } from "../lib/setcycle";
 
 const SOCIALS = [
   { label: "Instagram", href: "https://www.instagram.com/betterhalflabs/", Icon: Instagram },
@@ -33,7 +33,7 @@ const PRODUCTS = [
   { label: "CanGrants", to: "/products/cangrants" },
   { label: "Investment Tracker", to: "/products/investment-tracker" },
   { label: "OneMoment", to: "/products/onemoment" },
-  { label: GREENSCENE.name, to: GREENSCENE.path, status: GREENSCENE.status },
+  { label: SETCYCLE.name, to: SETCYCLE.path, status: SETCYCLE.status },
 ] as const;
 
 function ProductLabel({ item }: { item: (typeof PRODUCTS)[number] }) {

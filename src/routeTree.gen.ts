@@ -13,9 +13,9 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ProductsCangrantsRouteImport } from './routes/products.cangrants'
-import { Route as ProductsGreensceneRouteImport } from './routes/products.greenscene'
 import { Route as ProductsInvestmentTrackerRouteImport } from './routes/products.investment-tracker'
 import { Route as ProductsOnemomentRouteImport } from './routes/products.onemoment'
+import { Route as ProductsSetcycleRouteImport } from './routes/products.setcycle'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -37,11 +37,6 @@ const ProductsCangrantsRoute = ProductsCangrantsRouteImport.update({
   path: '/products/cangrants',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ProductsGreensceneRoute = ProductsGreensceneRouteImport.update({
-  id: '/products/greenscene',
-  path: '/products/greenscene',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ProductsInvestmentTrackerRoute =
   ProductsInvestmentTrackerRouteImport.update({
     id: '/products/investment-tracker',
@@ -53,24 +48,29 @@ const ProductsOnemomentRoute = ProductsOnemomentRouteImport.update({
   path: '/products/onemoment',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProductsSetcycleRoute = ProductsSetcycleRouteImport.update({
+  id: '/products/setcycle',
+  path: '/products/setcycle',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/products/cangrants': typeof ProductsCangrantsRoute
-  '/products/greenscene': typeof ProductsGreensceneRoute
   '/products/investment-tracker': typeof ProductsInvestmentTrackerRoute
   '/products/onemoment': typeof ProductsOnemomentRoute
+  '/products/setcycle': typeof ProductsSetcycleRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/products/cangrants': typeof ProductsCangrantsRoute
-  '/products/greenscene': typeof ProductsGreensceneRoute
   '/products/investment-tracker': typeof ProductsInvestmentTrackerRoute
   '/products/onemoment': typeof ProductsOnemomentRoute
+  '/products/setcycle': typeof ProductsSetcycleRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -78,9 +78,9 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/products/cangrants': typeof ProductsCangrantsRoute
-  '/products/greenscene': typeof ProductsGreensceneRoute
   '/products/investment-tracker': typeof ProductsInvestmentTrackerRoute
   '/products/onemoment': typeof ProductsOnemomentRoute
+  '/products/setcycle': typeof ProductsSetcycleRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -89,27 +89,27 @@ export interface FileRouteTypes {
     | '/about'
     | '/sitemap.xml'
     | '/products/cangrants'
-    | '/products/greenscene'
     | '/products/investment-tracker'
     | '/products/onemoment'
+    | '/products/setcycle'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
     | '/sitemap.xml'
     | '/products/cangrants'
-    | '/products/greenscene'
     | '/products/investment-tracker'
     | '/products/onemoment'
+    | '/products/setcycle'
   id:
     | '__root__'
     | '/'
     | '/about'
     | '/sitemap.xml'
     | '/products/cangrants'
-    | '/products/greenscene'
     | '/products/investment-tracker'
     | '/products/onemoment'
+    | '/products/setcycle'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -117,9 +117,9 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   ProductsCangrantsRoute: typeof ProductsCangrantsRoute
-  ProductsGreensceneRoute: typeof ProductsGreensceneRoute
   ProductsInvestmentTrackerRoute: typeof ProductsInvestmentTrackerRoute
   ProductsOnemomentRoute: typeof ProductsOnemomentRoute
+  ProductsSetcycleRoute: typeof ProductsSetcycleRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -152,13 +152,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProductsCangrantsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/products/greenscene': {
-      id: '/products/greenscene'
-      path: '/products/greenscene'
-      fullPath: '/products/greenscene'
-      preLoaderRoute: typeof ProductsGreensceneRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/products/investment-tracker': {
       id: '/products/investment-tracker'
       path: '/products/investment-tracker'
@@ -173,6 +166,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProductsOnemomentRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/products/setcycle': {
+      id: '/products/setcycle'
+      path: '/products/setcycle'
+      fullPath: '/products/setcycle'
+      preLoaderRoute: typeof ProductsSetcycleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -181,9 +181,9 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   ProductsCangrantsRoute: ProductsCangrantsRoute,
-  ProductsGreensceneRoute: ProductsGreensceneRoute,
   ProductsInvestmentTrackerRoute: ProductsInvestmentTrackerRoute,
   ProductsOnemomentRoute: ProductsOnemomentRoute,
+  ProductsSetcycleRoute: ProductsSetcycleRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
