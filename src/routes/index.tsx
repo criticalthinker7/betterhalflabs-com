@@ -43,7 +43,7 @@ export const Route = createFileRoute("/")({
           "@type": "Organization",
           name: "BetterHalf Labs",
           url: "https://www.betterhalflabs.com",
-          email: "contact@betterhalfilms.com",
+          email: "contact@betterhalflabs.com",
           sameAs: [
             "https://www.instagram.com/betterhalflabs/",
             "https://www.linkedin.com/company/123094045/",

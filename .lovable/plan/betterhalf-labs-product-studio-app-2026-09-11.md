@@ -14,7 +14,7 @@ A marketing/product site for BetterHalf Labs (Canadian AI product studio) showca
 /products/onemoment      OneMoment page — one-stop social media post generation (overview)
 ```
 
-Shared header (logo + nav) and footer (socials: Instagram, LinkedIn, X; email contact@betterhalfilms.com) in the root layout.
+Shared header (logo + nav) and footer (socials: Instagram, LinkedIn, X; email contact@betterhalflabs.com) in the root layout.
 
 ## Content per page
 
@@ -44,5 +44,5 @@ Shared header (logo + nav) and footer (socials: Instagram, LinkedIn, X; email co
 ## Assumptions to confirm during build
 
 - Socials: instagram.com/betterhalflabs, linkedin.com/company/123094045, x.com/CdnArtGrants (taken from your current site).
-- Contact email: contact@betterhalfilms.com.
+- Contact email: contact@betterhalflabs.com.
 - OneMoment has no live URL yet — its CTA will point to the contact link unless you provide one.

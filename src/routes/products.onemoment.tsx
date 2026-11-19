@@ -91,7 +91,7 @@ function OneMomentPage() {
           partnerships, or product conversations.
         </p>
         <a
-          href="mailto:contact@betterhalfilms.com"
+          href="mailto:contact@betterhalflabs.com"
           className="mt-6 inline-flex items-center gap-2 rounded-md bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
         >
           Contact us <ArrowUpRight className="h-4 w-4" />

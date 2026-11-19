@@ -301,10 +301,10 @@ export function InterestForm() {
         <p>
           Operated by BetterHalf Labs · 108 College Street, Suite W754, Toronto, ON M5G 0C6 ·{" "}
           <a
-            href="mailto:contact@betterhalfilms.com"
+            href="mailto:contact@betterhalflabs.com"
             className="underline underline-offset-2 transition-colors hover:text-foreground"
           >
-            contact@betterhalfilms.com
+            contact@betterhalflabs.com
           </a>
         </p>
         {isPreview && (

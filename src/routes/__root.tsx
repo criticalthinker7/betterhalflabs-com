@@ -21,7 +21,7 @@ const SOCIALS = [
   { label: "Instagram", href: "https://www.instagram.com/betterhalflabs/", Icon: Instagram },
   { label: "LinkedIn", href: "https://www.linkedin.com/company/123094045/", Icon: Linkedin },
   { label: "X", href: "https://x.com/CdnArtGrants", Icon: Twitter },
-  { label: "Email", href: "mailto:contact@betterhalfilms.com", Icon: Mail },
+  { label: "Email", href: "mailto:contact@betterhalflabs.com", Icon: Mail },
 ];
 
 const NAV = [
@@ -220,10 +220,10 @@ function Footer() {
             ))}
           </div>
           <a
-            href="mailto:contact@betterhalfilms.com"
+            href="mailto:contact@betterhalflabs.com"
             className="text-sm text-muted-foreground transition-colors hover:text-foreground"
           >
-            contact@betterhalfilms.com
+            contact@betterhalflabs.com
           </a>
         </div>
         <address className="shrink-0 not-italic text-sm leading-relaxed text-muted-foreground md:text-right">
