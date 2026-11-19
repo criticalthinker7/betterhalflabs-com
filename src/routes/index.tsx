@@ -5,11 +5,13 @@ import {
   BadgeCheck,
   Clapperboard,
   Gamepad2,
+  Leaf,
   Sparkles,
   LineChart,
   Send,
 } from "lucide-react";
 import logoAsset from "../assets/betterhalflabs-logo.png.asset.json";
+import { GREENSCENE } from "@/lib/greenscene";
 
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
@@ -20,14 +22,15 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "BetterHalf Labs builds software for creators: CanGrants funding intelligence, Investment Tracker, and OneMoment social post generation.",
+          "BetterHalf Labs builds practical technology for Canada's creative future: CanGrants, Investment Tracker, OneMoment, and GreenScene (in development).",
       },
       { property: "og:title", content: "BetterHalf Labs — Canadian Product Studio" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       {
         property: "og:description",
-        content: "Software for creators: CanGrants, Investment Tracker, and OneMoment.",
+        content:
+          "Useful technology across funding, creative work and sustainable production — CanGrants, Investment Tracker, OneMoment and GreenScene.",
       },
       { property: "og:url", content: "/" },
     ],
@@ -57,7 +60,8 @@ const PRODUCTS = [
     to: "/products/cangrants",
     Icon: Sparkles,
     name: "CanGrants",
-    tag: "Funding intelligence",
+    tag: "Funding technology",
+    status: null,
     description:
       "Discover, evaluate, track, and apply for non-dilutive funding — grants, labs, residencies, and tax credits across Canada and beyond.",
   },
@@ -66,6 +70,7 @@ const PRODUCTS = [
     Icon: LineChart,
     name: "Investment Tracker",
     tag: "Grow your money",
+    status: null,
     description:
       "Model compound growth and estimate Canadian production incentives with built-in calculators for smarter planning.",
   },
@@ -73,9 +78,19 @@ const PRODUCTS = [
     to: "/products/onemoment",
     Icon: Send,
     name: "OneMoment",
-    tag: "Social, simplified",
+    tag: "Creative technology",
+    status: null,
     description:
       "One-stop generation of social media posts — captions, hashtags, and formats tailored for every platform, from a single idea.",
+  },
+  {
+    to: GREENSCENE.path,
+    Icon: Leaf,
+    name: GREENSCENE.name,
+    tag: "Sustainable production technology",
+    status: GREENSCENE.status,
+    description:
+      "A platform in development to help Canadian production teams connect locations with practical sustainability planning, local resources and documented production decisions.",
   },
 ] as const;
 
@@ -119,41 +134,64 @@ function Index() {
             className="mx-auto h-24 w-auto sm:h-32"
           />
           <h1 className="mx-auto mt-16 max-w-4xl text-4xl font-bold leading-tight text-foreground sm:mt-24 sm:text-6xl">
-            A Canadian product studio{" "}
-            <span className="text-gradient">building tools for creators</span>
+            Useful technology for{" "}
+            <span className="text-gradient">Canada’s creative future.</span>
           </h1>
-          <p className="mx-auto mt-6 max-w-2xl text-base text-muted-foreground sm:text-lg">
-            Proprietary software for creators, organizations, and communities —
-            funding intelligence, financial planning, and social content, all in
-            one studio.
+          <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+            BetterHalf Labs develops practical digital products that help people
+            find opportunities, shape ideas and make informed decisions. Our work
+            brings together funding technology, creative tools and sustainability
+            planning, with a focus on the needs of Canadian users.
           </p>
           <div className="mt-10 flex flex-wrap justify-center gap-3">
             <a
               href="#products"
               className="inline-flex items-center gap-2 rounded-md bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
             >
-              Explore products <ArrowRight className="h-4 w-4" />
+              Explore our products <ArrowRight className="h-4 w-4" />
             </a>
-            <a
-              href="mailto:contact@betterhalfilms.com"
+            <Link
+              to="/about"
               className="inline-flex items-center rounded-md border border-cool/40 px-5 py-2.5 text-sm font-medium text-cool transition-colors hover:bg-cool/10 hover:text-foreground"
             >
-              Contact us
-            </a>
+              About BetterHalf Labs
+            </Link>
           </div>
         </div>
       </section>
 
-      <section id="about" className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-24">
+      <section id="about" className="scroll-mt-24 mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-24">
         <div className="flex items-center gap-5">
           <div className="h-px flex-1 bg-border" />
           <h2 className="text-xs font-semibold tracking-[0.25em] text-primary uppercase">About us</h2>
           <div className="h-px flex-1 bg-border" />
         </div>
-        <p className="mx-auto mt-6 max-w-2xl text-center text-2xl font-semibold text-foreground sm:text-4xl">
+        <div className="mt-12 grid gap-8 md:grid-cols-[1fr_1.3fr] md:gap-14">
+          <h3 className="text-3xl font-semibold leading-tight text-foreground sm:text-4xl">
+            Building with Canada in mind
+          </h3>
+          <div className="space-y-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
+            <p>
+              Canadian users work within distinct communities, industries and
+              systems. We develop products around that context, with attention to
+              regional information, practical workflows and the decisions people
+              need to make.
+            </p>
+            <p>
+              With{" "}
+              <Link to={GREENSCENE.path} className="font-medium text-eco underline-offset-4 hover:underline">
+                {GREENSCENE.name}
+              </Link>
+              , we are extending that approach to production sustainability:
+              helping creative teams plan responsibly and keep a clearer record of
+              the choices they make.
+            </p>
+          </div>
+        </div>
+        <p className="mt-16 text-xl font-semibold text-foreground sm:text-2xl">
           Creative expertise, funding strategy, and immersive production.
         </p>
-        <div className="mt-10 grid gap-6 md:grid-cols-3">
+        <div className="mt-8 grid gap-6 md:grid-cols-3">
           {ABOUT.map(({ Icon, name, tag, description, ...item }) => {
             const content = (
               <>
@@ -190,23 +228,47 @@ function Index() {
         </div>
       </section>
 
-      <section id="products" className="mx-auto max-w-6xl border-t border-border px-4 py-20 sm:px-6 sm:py-24">
+      <section id="products" className="scroll-mt-24 mx-auto max-w-6xl border-t border-border px-4 py-20 sm:px-6 sm:py-24">
         <p className="text-xs font-semibold tracking-[0.25em] text-primary uppercase">Our products</p>
-        <div className="mt-4 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
-          <h2 className="text-3xl font-semibold text-foreground sm:text-4xl">Proprietary innovation</h2>
-          <p className="text-muted-foreground">Three tools, one goal: give creators their time back.</p>
+        <div className="mt-4 grid gap-4 md:grid-cols-[1fr_1.3fr] md:items-end md:gap-14">
+          <h2 className="text-3xl font-semibold text-foreground sm:text-4xl">
+            Products with a practical purpose
+          </h2>
+          <p className="text-base leading-relaxed text-muted-foreground">
+            We build around specific problems: finding relevant opportunities,
+            supporting creative work and making production decisions easier to plan
+            and document. Each product has its own focus, connected by the same
+            commitment to useful design and clear information.
+          </p>
         </div>
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
-          {PRODUCTS.map(({ to, Icon, name, tag, description }) => (
+        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+          {PRODUCTS.map(({ to, Icon, name, tag, status, description }) => (
             <Link
               key={to}
               to={to}
-              className="group flex flex-col rounded-lg border border-border bg-card p-7 transition-all hover:-translate-y-1 hover:border-primary/50"
+              className={`group flex flex-col rounded-lg border bg-card p-7 transition-all hover:-translate-y-1 motion-reduce:transform-none ${
+                status ? "border-eco/30 hover:border-eco/60" : "border-border hover:border-primary/50"
+              }`}
             >
-              <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-secondary text-primary">
-                <Icon className="h-5 w-5" />
+              <div className="flex items-start justify-between gap-3">
+                <div
+                  className={`flex h-11 w-11 items-center justify-center rounded-lg ${
+                    status ? "bg-eco-deep/25 text-eco" : "bg-secondary text-primary"
+                  }`}
+                >
+                  <Icon className="h-5 w-5" />
+                </div>
+                {status && (
+                  <span className="rounded-full border border-eco/40 bg-eco-deep/20 px-2.5 py-0.5 text-xs font-medium text-eco">
+                    {status}
+                  </span>
+                )}
               </div>
-              <p className="mt-5 text-xs font-medium tracking-widest text-primary uppercase">
+              <p
+                className={`mt-5 text-xs font-medium tracking-widest uppercase ${
+                  status ? "text-eco" : "text-primary"
+                }`}
+              >
                 {tag}
               </p>
               <h3 className="mt-1 text-xl font-semibold text-card-foreground">
@@ -215,7 +277,11 @@ function Index() {
               <p className="mt-2 flex-1 text-sm text-muted-foreground">
                 {description}
               </p>
-              <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-primary">
+              <span
+                className={`mt-5 inline-flex items-center gap-1.5 text-sm font-medium ${
+                  status ? "text-eco" : "text-primary"
+                }`}
+              >
                 Explore {name}
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </span>

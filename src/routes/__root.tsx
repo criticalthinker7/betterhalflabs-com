@@ -15,6 +15,7 @@ import { ChevronDown, Instagram, Linkedin, Twitter, Mail } from "lucide-react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import logoAsset from "../assets/betterhalflabs-logo.png.asset.json";
+import { GREENSCENE } from "../lib/greenscene";
 
 const SOCIALS = [
   { label: "Instagram", href: "https://www.instagram.com/betterhalflabs/", Icon: Instagram },
@@ -32,7 +33,21 @@ const PRODUCTS = [
   { label: "CanGrants", to: "/products/cangrants" },
   { label: "Investment Tracker", to: "/products/investment-tracker" },
   { label: "OneMoment", to: "/products/onemoment" },
+  { label: GREENSCENE.name, to: GREENSCENE.path, status: GREENSCENE.status },
 ] as const;
+
+function ProductLabel({ item }: { item: (typeof PRODUCTS)[number] }) {
+  return (
+    <span className="flex items-center justify-between gap-3">
+      {item.label}
+      {"status" in item && (
+        <span className="rounded-full border border-eco/40 px-2 py-px text-[10px] font-medium tracking-wide text-eco uppercase">
+          {item.status}
+        </span>
+      )}
+    </span>
+  );
+}
 
 function ProductsDropdown({ onProduct }: { onProduct: boolean }) {
   const [open, setOpen] = useState(false);
@@ -71,7 +86,7 @@ function ProductsDropdown({ onProduct }: { onProduct: boolean }) {
         />
       </button>
       {open && (
-        <div className="absolute left-0 top-full z-50 mt-2 w-56 rounded-lg border border-border/60 bg-background p-1 shadow-xl">
+        <div className="absolute left-0 top-full z-50 mt-2 w-72 rounded-lg border border-border/60 bg-background p-1 shadow-xl">
           {PRODUCTS.map((item) => (
             <Link
               key={item.to}
@@ -80,7 +95,7 @@ function ProductsDropdown({ onProduct }: { onProduct: boolean }) {
               className="block rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
               activeProps={{ className: "font-medium text-foreground" }}
             >
-              {item.label}
+              <ProductLabel item={item} />
             </Link>
           ))}
         </div>
@@ -166,7 +181,7 @@ function Header() {
               className="rounded-md px-2 py-2 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
               activeProps={{ className: "font-medium text-foreground" }}
             >
-              {item.label}
+              <ProductLabel item={item} />
             </Link>
           ))}
         </div>

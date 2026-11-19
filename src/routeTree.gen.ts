@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ProductsCangrantsRouteImport } from './routes/products.cangrants'
+import { Route as ProductsGreensceneRouteImport } from './routes/products.greenscene'
 import { Route as ProductsInvestmentTrackerRouteImport } from './routes/products.investment-tracker'
 import { Route as ProductsOnemomentRouteImport } from './routes/products.onemoment'
 
@@ -36,6 +37,11 @@ const ProductsCangrantsRoute = ProductsCangrantsRouteImport.update({
   path: '/products/cangrants',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProductsGreensceneRoute = ProductsGreensceneRouteImport.update({
+  id: '/products/greenscene',
+  path: '/products/greenscene',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProductsInvestmentTrackerRoute =
   ProductsInvestmentTrackerRouteImport.update({
     id: '/products/investment-tracker',
@@ -53,6 +59,7 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/products/cangrants': typeof ProductsCangrantsRoute
+  '/products/greenscene': typeof ProductsGreensceneRoute
   '/products/investment-tracker': typeof ProductsInvestmentTrackerRoute
   '/products/onemoment': typeof ProductsOnemomentRoute
 }
@@ -61,6 +68,7 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/products/cangrants': typeof ProductsCangrantsRoute
+  '/products/greenscene': typeof ProductsGreensceneRoute
   '/products/investment-tracker': typeof ProductsInvestmentTrackerRoute
   '/products/onemoment': typeof ProductsOnemomentRoute
 }
@@ -70,6 +78,7 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/products/cangrants': typeof ProductsCangrantsRoute
+  '/products/greenscene': typeof ProductsGreensceneRoute
   '/products/investment-tracker': typeof ProductsInvestmentTrackerRoute
   '/products/onemoment': typeof ProductsOnemomentRoute
 }
@@ -80,6 +89,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/sitemap.xml'
     | '/products/cangrants'
+    | '/products/greenscene'
     | '/products/investment-tracker'
     | '/products/onemoment'
   fileRoutesByTo: FileRoutesByTo
@@ -88,6 +98,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/sitemap.xml'
     | '/products/cangrants'
+    | '/products/greenscene'
     | '/products/investment-tracker'
     | '/products/onemoment'
   id:
@@ -96,6 +107,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/sitemap.xml'
     | '/products/cangrants'
+    | '/products/greenscene'
     | '/products/investment-tracker'
     | '/products/onemoment'
   fileRoutesById: FileRoutesById
@@ -105,6 +117,7 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   ProductsCangrantsRoute: typeof ProductsCangrantsRoute
+  ProductsGreensceneRoute: typeof ProductsGreensceneRoute
   ProductsInvestmentTrackerRoute: typeof ProductsInvestmentTrackerRoute
   ProductsOnemomentRoute: typeof ProductsOnemomentRoute
 }
@@ -139,6 +152,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProductsCangrantsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/products/greenscene': {
+      id: '/products/greenscene'
+      path: '/products/greenscene'
+      fullPath: '/products/greenscene'
+      preLoaderRoute: typeof ProductsGreensceneRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/products/investment-tracker': {
       id: '/products/investment-tracker'
       path: '/products/investment-tracker'
@@ -161,6 +181,7 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   ProductsCangrantsRoute: ProductsCangrantsRoute,
+  ProductsGreensceneRoute: ProductsGreensceneRoute,
   ProductsInvestmentTrackerRoute: ProductsInvestmentTrackerRoute,
   ProductsOnemomentRoute: ProductsOnemomentRoute,
 }
