@@ -11,6 +11,9 @@ import {
   Send,
 } from "lucide-react";
 import logoAsset from "../assets/betterhalflabs-logo.png.asset.json";
+import communitechLogo from "../assets/communitech-logo.png.asset.json";
+import fastlaneBadge from "../assets/vector-fastlane-badge.png.asset.json";
+import uoftLogo from "../assets/uoft-entrepreneurship-logo.png.asset.json";
 import { SETCYCLE } from "@/lib/setcycle";
 
 export const Route = createFileRoute("/")({
@@ -116,6 +119,39 @@ const ABOUT = [
     tag: "Games & partnerships",
     description:
       "We build games and create co-production partnerships for immersive, next-generation experiences.",
+  },
+] as const;
+
+const INCUBATORS = [
+  {
+    name: "University of Toronto Entrepreneurship",
+    tag: "ONRamp @ U of T Entrepreneurship",
+    description:
+      "Based at the Schwartz Reisman Innovation Campus, building alongside the University of Toronto's entrepreneurship community.",
+    logo: uoftLogo.url,
+    alt: "University of Toronto Entrepreneurship logo",
+    href: "https://entrepreneurs.utoronto.ca",
+    light: false,
+  },
+  {
+    name: "Vector Institute — FastLane",
+    tag: "Active Member",
+    description:
+      "Part of the Vector Institute's FastLane program, connecting with Canada's AI research and talent ecosystem.",
+    logo: fastlaneBadge.url,
+    alt: "Vector Institute FastLane Active Member badge",
+    href: "https://vectorinstitute.ai",
+    light: false,
+  },
+  {
+    name: "Communitech",
+    tag: "Waterloo tech community",
+    description:
+      "Member of Communitech, the Waterloo Region hub supporting Canadian tech companies from startup to scale.",
+    logo: communitechLogo.url,
+    alt: "Communitech logo",
+    href: "https://www.communitech.ca",
+    light: true,
   },
 ] as const;
 
@@ -286,6 +322,53 @@ function Index() {
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </span>
             </Link>
+          ))}
+        </div>
+      </section>
+
+      <section id="incubators" className="scroll-mt-24 mx-auto max-w-6xl border-t border-border px-4 py-20 sm:px-6 sm:py-24">
+        <p className="text-xs font-semibold tracking-[0.25em] text-primary uppercase">Incubators &amp; ecosystem</p>
+        <div className="mt-4 grid gap-4 md:grid-cols-[1fr_1.3fr] md:items-end md:gap-14">
+          <h2 className="text-3xl font-semibold text-foreground sm:text-4xl">
+            Backed by Canada’s innovation community
+          </h2>
+          <p className="text-base leading-relaxed text-muted-foreground">
+            BetterHalf Labs grows within some of Canada’s leading entrepreneurship
+            and AI programs — communities that shape how we build, test and scale
+            our products.
+          </p>
+        </div>
+        <div className="mt-12 grid gap-6 md:grid-cols-3">
+          {INCUBATORS.map(({ name, tag, description, logo, alt, href, light }) => (
+            <a
+              key={name}
+              href={href}
+              target="_blank"
+              rel="noreferrer"
+              className="group flex flex-col rounded-lg border border-border bg-card/70 p-7 transition-all hover:-translate-y-1 hover:border-cool/50 motion-reduce:transform-none"
+            >
+              <div className="flex items-start justify-between gap-4">
+                <div
+                  className={`flex h-32 w-full items-center justify-center overflow-hidden rounded-lg ${
+                    light ? "bg-foreground/95 p-4" : ""
+                  }`}
+                >
+                  <img
+                    src={logo}
+                    alt={alt}
+                    className="max-h-full w-auto max-w-full object-contain"
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+              <p className="mt-6 text-xs font-medium tracking-widest text-cool uppercase">{tag}</p>
+              <h3 className="mt-2 text-xl font-semibold text-card-foreground">{name}</h3>
+              <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{description}</p>
+              <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-cool">
+                Visit {name.split(" — ")[0]}
+                <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              </span>
+            </a>
           ))}
         </div>
       </section>
