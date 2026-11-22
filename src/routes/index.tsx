@@ -130,7 +130,6 @@ const INCUBATORS = [
       "Part of the Sam Ibrahim Centre (SICIEEIL) incubator at UTSC, and an ONRamp member at the Schwartz Reisman Innovation Campus.",
     logo: uoftLogo.url,
     alt: "University of Toronto Entrepreneurship logo",
-    href: "https://www.utsc.utoronto.ca/sicieeil/",
     light: false,
   },
   {
@@ -140,7 +139,6 @@ const INCUBATORS = [
       "Part of the Vector Institute's FastLane program, connecting with Canada's AI research and talent ecosystem.",
     logo: fastlaneBadge.url,
     alt: "Vector Institute FastLane Active Member badge",
-    href: "https://vectorinstitute.ai",
     light: false,
   },
   {
@@ -150,7 +148,6 @@ const INCUBATORS = [
       "Member of Communitech, the Waterloo Region hub supporting Canadian tech companies from startup to scale.",
     logo: communitechLogo.url,
     alt: "Communitech logo",
-    href: "https://www.communitech.ca",
     light: true,
   },
 ] as const;
@@ -339,13 +336,10 @@ function Index() {
           </p>
         </div>
         <div className="mt-12 grid gap-6 md:grid-cols-3">
-          {INCUBATORS.map(({ name, tag, description, logo, alt, href, light }) => (
-            <a
+          {INCUBATORS.map(({ name, tag, description, logo, alt, light }) => (
+            <article
               key={name}
-              href={href}
-              target="_blank"
-              rel="noreferrer"
-              className="group flex flex-col rounded-lg border border-border bg-card/70 p-7 transition-all hover:-translate-y-1 hover:border-cool/50 motion-reduce:transform-none"
+              className="flex flex-col rounded-lg border border-border bg-card/70 p-7"
             >
               <div className="flex items-start justify-between gap-4">
                 <div
@@ -364,11 +358,7 @@ function Index() {
               <p className="mt-6 text-xs font-medium tracking-widest text-cool uppercase">{tag}</p>
               <h3 className="mt-2 text-xl font-semibold text-card-foreground">{name}</h3>
               <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{description}</p>
-              <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-cool">
-                Visit {name.split(" — ")[0]}
-                <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-              </span>
-            </a>
+            </article>
           ))}
         </div>
       </section>
