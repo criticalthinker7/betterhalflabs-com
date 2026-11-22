@@ -125,12 +125,12 @@ const ABOUT = [
 const INCUBATORS = [
   {
     name: "University of Toronto Entrepreneurship",
-    tag: "ONRamp @ U of T Entrepreneurship",
+    tag: "SICIEEIL incubator & ONRamp member",
     description:
-      "Based at the Schwartz Reisman Innovation Campus, building alongside the University of Toronto's entrepreneurship community.",
+      "Part of the Sam Ibrahim Centre (SICIEEIL) incubator at UTSC, and an ONRamp member at the Schwartz Reisman Innovation Campus.",
     logo: uoftLogo.url,
     alt: "University of Toronto Entrepreneurship logo",
-    href: "https://entrepreneurs.utoronto.ca",
+    href: "https://www.utsc.utoronto.ca/sicieeil/",
     light: false,
   },
   {
