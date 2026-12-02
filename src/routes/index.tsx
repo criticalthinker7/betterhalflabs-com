@@ -182,7 +182,7 @@ const PARTNERS = [
       "Part of Auth0 for Startups, helping us build secure, reliable sign-in experiences into our products.",
     logo: auth0Logo.url,
     alt: "Auth0 logo",
-    logoClass: "max-h-12",
+    logoClass: "max-h-8",
   },
 ] as const;
 
@@ -369,16 +369,16 @@ function Index() {
             our products.
           </p>
         </div>
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
+        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {INCUBATORS.map(({ name, tag, description, logo, alt, light }) => (
             <article
               key={name}
-              className="flex flex-col rounded-lg border border-border bg-card/70 p-7"
+              className="flex flex-col rounded-lg border border-border bg-card/70 p-5"
             >
               <div className="flex items-start justify-between gap-4">
                 <div
-                  className={`flex h-32 w-full items-center justify-center overflow-hidden rounded-lg ${
-                    light ? "bg-foreground/95 p-4" : ""
+                  className={`flex h-20 w-full items-center justify-center overflow-hidden rounded-lg ${
+                    light ? "bg-foreground/95 px-4 py-3" : ""
                   }`}
                 >
                   <img
@@ -389,8 +389,8 @@ function Index() {
                   />
                 </div>
               </div>
-              <p className="mt-6 text-xs font-medium tracking-widest text-cool uppercase">{tag}</p>
-              <h3 className="mt-2 text-xl font-semibold text-card-foreground">{name}</h3>
+              <p className="mt-4 text-xs font-medium tracking-widest text-cool uppercase">{tag}</p>
+              <h3 className="mt-2 text-lg font-semibold text-card-foreground">{name}</h3>
               <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{description}</p>
             </article>
           ))}
@@ -409,13 +409,13 @@ function Index() {
             secure identity tools as we build.
           </p>
         </div>
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {PARTNERS.map(({ name, tag, description, logo, alt, logoClass }) => (
             <article
               key={name}
-              className="flex flex-col rounded-lg border border-border bg-card/70 p-7"
+              className="flex flex-col rounded-lg border border-border bg-card/70 p-5"
             >
-              <div className="flex h-32 w-full items-center justify-center overflow-hidden rounded-lg bg-logo-plate px-5 py-4">
+              <div className="flex h-20 w-full items-center justify-center overflow-hidden rounded-lg bg-logo-plate px-4 py-3">
                 <img
                   src={logo}
                   alt={alt}
@@ -423,8 +423,8 @@ function Index() {
                   loading="lazy"
                 />
               </div>
-              <p className="mt-6 text-xs font-medium tracking-widest text-cool uppercase">{tag}</p>
-              <h3 className="mt-2 text-xl font-semibold text-card-foreground">{name}</h3>
+              <p className="mt-4 text-xs font-medium tracking-widest text-cool uppercase">{tag}</p>
+              <h3 className="mt-2 text-lg font-semibold text-card-foreground">{name}</h3>
               <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{description}</p>
             </article>
           ))}
