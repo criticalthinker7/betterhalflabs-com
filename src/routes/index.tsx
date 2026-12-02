@@ -14,6 +14,9 @@ import logoAsset from "../assets/betterhalflabs-logo.png.asset.json";
 import communitechLogo from "../assets/communitech-logo.png.asset.json";
 import fastlaneBadge from "../assets/vector-fastlane-badge.png.asset.json";
 import uoftLogo from "../assets/uoft-entrepreneurship-logo.png.asset.json";
+import googleStartupsLogo from "../assets/google-for-startups-cloud-program.png.asset.json";
+import nvidiaInceptionBadge from "../assets/nvidia-inception-badge.png.asset.json";
+import auth0Logo from "../assets/auth0-logo.svg.asset.json";
 import { SETCYCLE } from "@/lib/setcycle";
 
 export const Route = createFileRoute("/")({
@@ -25,7 +28,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "BetterHalf Labs builds practical technology for Canada's creative future: CanGrants, Investment Tracker, OneMoment, and SetCycle (in development).",
+          "BetterHalf Labs, an NVIDIA Inception program member, builds practical technology for Canada's creative future: CanGrants, Investment Tracker, OneMoment, and SetCycle (in development).",
       },
       { property: "og:title", content: "BetterHalf Labs — Canadian Product Studio" },
       { property: "og:type", content: "website" },
@@ -33,7 +36,7 @@ export const Route = createFileRoute("/")({
       {
         property: "og:description",
         content:
-          "Useful technology across funding, creative work and sustainable production — CanGrants, Investment Tracker, OneMoment and SetCycle.",
+          "Useful technology across funding, creative work and sustainable production. Supported by the Google for Startups Cloud Program, NVIDIA Inception and Auth0 for Startups.",
       },
       { property: "og:url", content: "/" },
     ],
@@ -149,6 +152,37 @@ const INCUBATORS = [
     logo: communitechLogo.url,
     alt: "Communitech logo",
     light: true,
+  },
+] as const;
+
+// Add future partners here; cards flow into new rows automatically.
+const PARTNERS = [
+  {
+    name: "Google for Startups Cloud Program",
+    tag: "Cloud infrastructure",
+    description:
+      "A member of the Google for Startups Cloud Program, building our products on Google Cloud infrastructure.",
+    logo: googleStartupsLogo.url,
+    alt: "Google for Startups Cloud Program logo",
+    logoClass: "max-h-full",
+  },
+  {
+    name: "NVIDIA Inception",
+    tag: "AI & accelerated computing",
+    description:
+      "BetterHalf Labs is a member of the NVIDIA Inception program, which supports startups advancing AI and accelerated computing.",
+    logo: nvidiaInceptionBadge.url,
+    alt: "NVIDIA Inception Program member badge",
+    logoClass: "max-h-full",
+  },
+  {
+    name: "Auth0 for Startups",
+    tag: "Secure identity",
+    description:
+      "Part of Auth0 for Startups, helping us build secure, reliable sign-in experiences into our products.",
+    logo: auth0Logo.url,
+    alt: "Auth0 logo",
+    logoClass: "max-h-12",
   },
 ] as const;
 
@@ -361,6 +395,44 @@ function Index() {
             </article>
           ))}
         </div>
+      </section>
+
+      <section id="partners" className="scroll-mt-24 mx-auto max-w-6xl border-t border-border px-4 py-20 sm:px-6 sm:py-24">
+        <p className="text-xs font-semibold tracking-[0.25em] text-primary uppercase">Startup Partners</p>
+        <div className="mt-4 grid gap-4 md:grid-cols-[1fr_1.3fr] md:items-end md:gap-14">
+          <h2 className="text-3xl font-semibold text-foreground sm:text-4xl">
+            Supported by global technology leaders
+          </h2>
+          <p className="text-base leading-relaxed text-muted-foreground">
+            BetterHalf Labs is supported by startup programs from leading technology
+            companies, giving us access to cloud infrastructure, AI resources and
+            secure identity tools as we build.
+          </p>
+        </div>
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {PARTNERS.map(({ name, tag, description, logo, alt, logoClass }) => (
+            <article
+              key={name}
+              className="flex flex-col rounded-lg border border-border bg-card/70 p-7"
+            >
+              <div className="flex h-32 w-full items-center justify-center overflow-hidden rounded-lg bg-logo-plate px-5 py-4">
+                <img
+                  src={logo}
+                  alt={alt}
+                  className={`${logoClass} w-auto max-w-full object-contain`}
+                  loading="lazy"
+                />
+              </div>
+              <p className="mt-6 text-xs font-medium tracking-widest text-cool uppercase">{tag}</p>
+              <h3 className="mt-2 text-xl font-semibold text-card-foreground">{name}</h3>
+              <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{description}</p>
+            </article>
+          ))}
+        </div>
+        <p className="mt-10 text-xs leading-relaxed text-muted-foreground/80">
+          © 2026 NVIDIA, the NVIDIA logo, and NVIDIA Inception are trademarks and/or
+          registered trademarks of NVIDIA Corporation in the U.S. and other countries.
+        </p>
       </section>
     </div>
   );
