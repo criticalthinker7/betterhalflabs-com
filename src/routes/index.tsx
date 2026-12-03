@@ -200,6 +200,12 @@ function Index() {
             Building tools for{" "}
             <span className="text-gradient">Canada’s creative future.</span>
           </h1>
+          <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+            BetterHalf Labs develops practical digital products that help artists and creative sector
+            find opportunities, shape ideas and make informed decisions. Our work
+            brings together funding technology, creative tools and sustainability
+            planning, with a focus on the needs of Canadian users.
+          </p>
           <div className="mt-10 flex flex-wrap justify-center gap-3">
             <a
               href="#products"
