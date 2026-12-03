@@ -197,7 +197,7 @@ function Index() {
         <div className="relative mx-auto max-w-6xl px-4 py-16 text-center sm:px-6 sm:py-20">
           <LogoReveal />
           <h1 className="mx-auto mt-8 max-w-4xl text-4xl font-bold leading-tight text-foreground sm:mt-12 sm:text-6xl">
-            Useful technology for{" "}
+            Building tools for{" "}
             <span className="text-gradient">Canada’s creative future.</span>
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
