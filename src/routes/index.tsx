@@ -204,7 +204,7 @@ function Index() {
             BetterHalf Labs develops practical digital products that help artists and creative sector
             find opportunities, shape ideas and make informed decisions. Our work
             brings together funding technology, creative tools and sustainability
-            planning, with a focus on the needs of Canadian users.
+            planning.
           </p>
           <div className="mt-10 flex flex-wrap justify-center gap-3">
             <a
