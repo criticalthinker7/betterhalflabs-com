@@ -10,7 +10,7 @@ import {
   LineChart,
   Send,
 } from "lucide-react";
-import logoAsset from "../assets/betterhalflabs-logo.png.asset.json";
+import { LogoReveal } from "@/components/LogoReveal";
 import communitechLogo from "../assets/communitech-logo.png.asset.json";
 import fastlaneBadge from "../assets/vector-fastlane-badge.png.asset.json";
 import uoftLogo from "../assets/uoft-entrepreneurship-logo.png.asset.json";
@@ -194,13 +194,9 @@ function Index() {
           aria-hidden
           className="pointer-events-none absolute inset-0 bg-studio-glow"
         />
-        <div className="relative mx-auto max-w-6xl px-4 py-24 text-center sm:px-6 sm:py-32">
-          <img
-            src={logoAsset.url}
-            alt="BetterHalf Labs"
-            className="mx-auto h-24 w-auto sm:h-32"
-          />
-          <h1 className="mx-auto mt-16 max-w-4xl text-4xl font-bold leading-tight text-foreground sm:mt-24 sm:text-6xl">
+        <div className="relative mx-auto max-w-6xl px-4 py-16 text-center sm:px-6 sm:py-20">
+          <LogoReveal />
+          <h1 className="mx-auto mt-8 max-w-4xl text-4xl font-bold leading-tight text-foreground sm:mt-12 sm:text-6xl">
             Useful technology for{" "}
             <span className="text-gradient">Canada’s creative future.</span>
           </h1>
