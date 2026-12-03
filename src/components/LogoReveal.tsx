@@ -25,7 +25,7 @@ export function LogoReveal() {
   }, []);
 
   return (
-    <div className="relative mx-auto aspect-video w-full max-w-xl" role="img" aria-label="BetterHalf Labs">
+    <div className="relative mx-auto aspect-video w-full max-w-xl mix-blend-screen" role="img" aria-label="BetterHalf Labs">
       <video
         ref={videoRef}
         src={videoAsset.url}

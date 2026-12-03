@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Homepage video logo: blend away its black background while preserving play-once/final-frame hold (preview only)
+
 - [x] Footer: company address on the right side, existing footer text on the left (published)
 - [x] Header: move CanGrants, Investment Tracker and OneMoment under one tab named "Products"
 - [x] SetCycle brief: homepage copy (intro, portfolio intro + SetCycle card, "Building with Canada in mind")
