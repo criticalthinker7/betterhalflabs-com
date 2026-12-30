@@ -34,6 +34,7 @@ const PRODUCTS = [
   { label: "Investment Tracker", to: "/products/investment-tracker" },
   { label: "OneMoment", to: "/products/onemoment" },
   { label: SETCYCLE.name, to: SETCYCLE.path, status: SETCYCLE.status },
+  { label: "Word Wide Cinema", to: "/word-wide-cinema", status: "Coming soon" },
 ] as const;
 
 function ProductLabel({ item }: { item: (typeof PRODUCTS)[number] }) {
@@ -204,6 +205,9 @@ function Footer() {
             className="text-sm text-muted-foreground transition-colors hover:text-foreground"
           >
             About us
+          </Link>
+          <Link to="/word-wide-cinema" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
+            Word Wide Cinema · Coming soon
           </Link>
           <div className="flex items-center gap-5">
             {SOCIALS.map(({ label, href, Icon }) => (

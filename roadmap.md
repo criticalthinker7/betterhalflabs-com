@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Word Wide Cinema: landing, support and privacy pages, local optimized screens, discovery links and direct-link checks (owner deploys)
+
 - [x] Homepage video logo: blend away its black background while preserving play-once/final-frame hold (preview only)
 
 - [x] Footer: company address on the right side, existing footer text on the left (published)

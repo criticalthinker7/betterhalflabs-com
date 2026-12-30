@@ -98,6 +98,14 @@ const PRODUCTS = [
     description:
       "A platform in development to help Canadian production teams connect locations with practical sustainability planning, local resources and documented production decisions.",
   },
+  {
+    to: "/word-wide-cinema",
+    Icon: Gamepad2,
+    name: "Word Wide Cinema",
+    tag: "Betterhalf Games",
+    status: "Coming soon",
+    description: "A free film word search for iPhone and iPad. Explore 25 levels across five cinema traditions, with illustrated discoveries, film facts and rewards. Not yet released.",
+  },
 ] as const;
 
 const ABOUT = [

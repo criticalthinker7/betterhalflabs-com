@@ -12,10 +12,14 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as WordWideCinemaRouteImport } from './routes/word-wide-cinema'
 import { Route as ProductsCangrantsRouteImport } from './routes/products.cangrants'
 import { Route as ProductsInvestmentTrackerRouteImport } from './routes/products.investment-tracker'
 import { Route as ProductsOnemomentRouteImport } from './routes/products.onemoment'
 import { Route as ProductsSetcycleRouteImport } from './routes/products.setcycle'
+import { Route as WordWideCinemaIndexRouteImport } from './routes/word-wide-cinema.index'
+import { Route as WordWideCinemaPrivacyRouteImport } from './routes/word-wide-cinema.privacy'
+import { Route as WordWideCinemaSupportRouteImport } from './routes/word-wide-cinema.support'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -30,6 +34,11 @@ const AboutRoute = AboutRouteImport.update({
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WordWideCinemaRoute = WordWideCinemaRouteImport.update({
+  id: '/word-wide-cinema',
+  path: '/word-wide-cinema',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProductsCangrantsRoute = ProductsCangrantsRouteImport.update({
@@ -53,15 +62,34 @@ const ProductsSetcycleRoute = ProductsSetcycleRouteImport.update({
   path: '/products/setcycle',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WordWideCinemaIndexRoute = WordWideCinemaIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => WordWideCinemaRoute,
+} as any)
+const WordWideCinemaPrivacyRoute = WordWideCinemaPrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => WordWideCinemaRoute,
+} as any)
+const WordWideCinemaSupportRoute = WordWideCinemaSupportRouteImport.update({
+  id: '/support',
+  path: '/support',
+  getParentRoute: () => WordWideCinemaRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/word-wide-cinema': typeof WordWideCinemaRouteWithChildren
   '/products/cangrants': typeof ProductsCangrantsRoute
   '/products/investment-tracker': typeof ProductsInvestmentTrackerRoute
   '/products/onemoment': typeof ProductsOnemomentRoute
   '/products/setcycle': typeof ProductsSetcycleRoute
+  '/word-wide-cinema/privacy': typeof WordWideCinemaPrivacyRoute
+  '/word-wide-cinema/support': typeof WordWideCinemaSupportRoute
+  '/word-wide-cinema/': typeof WordWideCinemaIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -71,16 +99,23 @@ export interface FileRoutesByTo {
   '/products/investment-tracker': typeof ProductsInvestmentTrackerRoute
   '/products/onemoment': typeof ProductsOnemomentRoute
   '/products/setcycle': typeof ProductsSetcycleRoute
+  '/word-wide-cinema/privacy': typeof WordWideCinemaPrivacyRoute
+  '/word-wide-cinema/support': typeof WordWideCinemaSupportRoute
+  '/word-wide-cinema': typeof WordWideCinemaIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/word-wide-cinema': typeof WordWideCinemaRouteWithChildren
   '/products/cangrants': typeof ProductsCangrantsRoute
   '/products/investment-tracker': typeof ProductsInvestmentTrackerRoute
   '/products/onemoment': typeof ProductsOnemomentRoute
   '/products/setcycle': typeof ProductsSetcycleRoute
+  '/word-wide-cinema/privacy': typeof WordWideCinemaPrivacyRoute
+  '/word-wide-cinema/support': typeof WordWideCinemaSupportRoute
+  '/word-wide-cinema/': typeof WordWideCinemaIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -88,10 +123,14 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/sitemap.xml'
+    | '/word-wide-cinema'
     | '/products/cangrants'
     | '/products/investment-tracker'
     | '/products/onemoment'
     | '/products/setcycle'
+    | '/word-wide-cinema/privacy'
+    | '/word-wide-cinema/support'
+    | '/word-wide-cinema/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -101,21 +140,29 @@ export interface FileRouteTypes {
     | '/products/investment-tracker'
     | '/products/onemoment'
     | '/products/setcycle'
+    | '/word-wide-cinema/privacy'
+    | '/word-wide-cinema/support'
+    | '/word-wide-cinema'
   id:
     | '__root__'
     | '/'
     | '/about'
     | '/sitemap.xml'
+    | '/word-wide-cinema'
     | '/products/cangrants'
     | '/products/investment-tracker'
     | '/products/onemoment'
     | '/products/setcycle'
+    | '/word-wide-cinema/privacy'
+    | '/word-wide-cinema/support'
+    | '/word-wide-cinema/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  WordWideCinemaRoute: typeof WordWideCinemaRouteWithChildren
   ProductsCangrantsRoute: typeof ProductsCangrantsRoute
   ProductsInvestmentTrackerRoute: typeof ProductsInvestmentTrackerRoute
   ProductsOnemomentRoute: typeof ProductsOnemomentRoute
@@ -143,6 +190,13 @@ declare module '@tanstack/react-router' {
       path: '/sitemap.xml'
       fullPath: '/sitemap.xml'
       preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/word-wide-cinema': {
+      id: '/word-wide-cinema'
+      path: '/word-wide-cinema'
+      fullPath: '/word-wide-cinema'
+      preLoaderRoute: typeof WordWideCinemaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/products/cangrants': {
@@ -173,13 +227,51 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProductsSetcycleRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/word-wide-cinema/': {
+      id: '/word-wide-cinema/'
+      path: '/'
+      fullPath: '/word-wide-cinema/'
+      preLoaderRoute: typeof WordWideCinemaIndexRouteImport
+      parentRoute: typeof WordWideCinemaRoute
+    }
+    '/word-wide-cinema/privacy': {
+      id: '/word-wide-cinema/privacy'
+      path: '/privacy'
+      fullPath: '/word-wide-cinema/privacy'
+      preLoaderRoute: typeof WordWideCinemaPrivacyRouteImport
+      parentRoute: typeof WordWideCinemaRoute
+    }
+    '/word-wide-cinema/support': {
+      id: '/word-wide-cinema/support'
+      path: '/support'
+      fullPath: '/word-wide-cinema/support'
+      preLoaderRoute: typeof WordWideCinemaSupportRouteImport
+      parentRoute: typeof WordWideCinemaRoute
+    }
   }
 }
+
+interface WordWideCinemaRouteChildren {
+  WordWideCinemaPrivacyRoute: typeof WordWideCinemaPrivacyRoute
+  WordWideCinemaSupportRoute: typeof WordWideCinemaSupportRoute
+  WordWideCinemaIndexRoute: typeof WordWideCinemaIndexRoute
+}
+
+const WordWideCinemaRouteChildren: WordWideCinemaRouteChildren = {
+  WordWideCinemaPrivacyRoute: WordWideCinemaPrivacyRoute,
+  WordWideCinemaSupportRoute: WordWideCinemaSupportRoute,
+  WordWideCinemaIndexRoute: WordWideCinemaIndexRoute,
+}
+
+const WordWideCinemaRouteWithChildren = WordWideCinemaRoute._addFileChildren(
+  WordWideCinemaRouteChildren,
+)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  WordWideCinemaRoute: WordWideCinemaRouteWithChildren,
   ProductsCangrantsRoute: ProductsCangrantsRoute,
   ProductsInvestmentTrackerRoute: ProductsInvestmentTrackerRoute,
   ProductsOnemomentRoute: ProductsOnemomentRoute,
